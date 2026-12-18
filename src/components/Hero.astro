@@ -8,12 +8,36 @@ import FotoPendente from './FotoPendente.astro';
 import Media from './Media.astro';
 import VideoBackground from './VideoBackground.astro';
 
-const v = site.layout.hero;
+const v = site.layout.hero as string; // 'editorial-split' vem de conteudo.json (extras.layout), fora da união do template
 const pill = site.layout.header === 'minimal';
 const { hero: h } = site;
 const pics = [h.image, ...(h.images ?? [])].filter(Boolean) as MediaImage[];
+// Textos exclusivos do editorial-split (conteudo.json → extras.hero); a 2ª frase do subtítulo some no celular.
+const hx = h as typeof h & { secondaryLabel?: string };
+const [, sub1, sub2] = (h.subheadline ?? '').match(/^(.+?[.!?])(?:\s+(.*))?$/s) ?? [, h.subheadline, ''];
+const svc = `#${site.frentes[0]?.id ?? 'servicos'}`;
 const vid = h.video ?? null; const vidPortrait = !!vid && vid.height > vid.width;
 ---
+{v === 'editorial-split' && (
+  <section class="hs wrap" data-variant="editorial-split">
+    <div class="hs-copy">
+      {h.eyebrow && <p class="hs-eyebrow" data-intro style="--i:0">{h.eyebrow}</p>}
+      <h1 class="hs-title" data-intro style="--i:1">{parts(todo(h.headline, 'hero.headline')).map((p, i) => (i % 2 ? <em class="script">{p}</em> : p))}</h1>
+      <p class="hs-sub" data-intro style="--i:2">{sub1}{sub2 && <span class="hidden sm:inline"> {sub2}</span>}</p>
+      <div class="hs-cta" data-intro data-cta style="--i:3">
+        <Button href={waLink(site.business.whatsapp, site.whatsappMessage)} variant="primary" arrow>{h.ctaLabel}</Button>
+        <a href={svc} class="hs-link">{hx.secondaryLabel ?? 'Ver serviços'}</a>
+      </div>
+    </div>
+    {/* Moldura da mídia: hoje foto; com `hero.video` o VideoBackground (mudo, loop, poster = esta foto, sob demanda) ocupa o mesmo lugar. */}
+    <div class="hs-media shape">
+      {vid
+        ? <VideoBackground video={vid} class="absolute inset-0" />
+        : pics[0] && <Media image={pics[0]} ratio="auto" sizes="(min-width:1024px) 85vw, 150vw" priority class="absolute inset-0 !rounded-none" />}
+    </div>
+  </section>
+)}
+
 {v === 'fullbleed' && (
   <section class="relative isolate flex hero-full items-end overflow-hidden bg-dark text-white" data-variant="fullbleed">
     {vid

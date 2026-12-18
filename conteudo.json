@@ -12,7 +12,7 @@
     ]
   },
   "hero": {
-    "eyebrow": "Lavanderia e perfumaria em Erechim",
+    "eyebrow": "Lavanderia e perfumaria · Erechim",
     "headline": "Há cuidados que se *sentem.*",
     "subheadline": "Da delicadeza de uma roupa bem cuidada ao perfume que transforma sua casa. Há quase duas décadas, a Lavare faz parte desses pequenos momentos.",
     "ctaLabel": "Chamar no WhatsApp"
@@ -129,7 +129,8 @@
       "slot": "recepção"
     },
     "layout": {
-      "header": "minimal"
+      "header": "minimal",
+      "hero": "editorial-split"
     },
     "about": {
       "tone": "alt"
@@ -214,6 +215,9 @@
         "Lavanderia e perfumaria em Erechim, no mercado desde 2006.",
         "TODO: parágrafo curto sobre quem está por trás da Lavare (nome, trajetória, o que move o trabalho)."
       ]
+    },
+    "hero": {
+      "secondaryLabel": "Ver serviços"
     }
   }
 }

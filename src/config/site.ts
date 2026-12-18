@@ -2,6 +2,9 @@ import img_logo_redondo_0 from '../assets/logo-redondo.png';
 import img_pexels_932577_1 from '../assets/pexels-932577.jpg';
 import img_pexels_6461392_2 from '../assets/pexels-6461392.jpg';
 import img_pexels_5969414_3 from '../assets/pexels-5969414.jpg';
+import img_recepcao_4 from '../assets/recepcao.jpg';
+import img_fundador_5 from '../assets/fundador.jpg';
+import img_pexels_7691101_6 from '../assets/pexels-7691101.jpg';
 /**
  * Única fonte de dados do site. Preencher SOMENTE com informações reais do cliente.
  * - Obrigatórios vazios (nome, WhatsApp, headline/subheadline do hero, SEO title/description,
@@ -121,7 +124,7 @@ export const site: SiteConfig = {
     "founder"
   ],
   "layout": {
-    "hero": "cinema",
+    "hero": "editorial-split",
     "services": "editorial",
     "benefits": "bold",
     "testimonials": "cards",
@@ -188,14 +191,15 @@ export const site: SiteConfig = {
     "ogImage": "/og.jpg"
   },
   "hero": {
-    "eyebrow": "Lavanderia e perfumaria em Erechim",
+    "eyebrow": "Lavanderia e perfumaria · Erechim",
     "headline": "Há cuidados que se *sentem.*",
     "subheadline": "Da delicadeza de uma roupa bem cuidada ao perfume que transforma sua casa. Há quase duas décadas, a Lavare faz parte desses pequenos momentos.",
     "ctaLabel": "Chamar no WhatsApp",
+    "secondaryLabel": "Ver serviços",
     "image": {
-      "src": img_pexels_932577_1,
-      "alt": "Frasco de vidro com rolha e flores secas de lavanda sobre superfície cinza",
-      "focal": "35% 50%"
+      "src": img_pexels_7691101_6,
+      "alt": "Toalhas brancas dobradas e empilhadas",
+      "focal": "50% 62%"
     }
   },
   "services": [
@@ -362,7 +366,12 @@ export const site: SiteConfig = {
     "text": [
       "Lavanderia e perfumaria em Erechim, no mercado desde 2006.",
       "TODO: parágrafo curto sobre quem está por trás da Lavare (nome, trajetória, o que move o trabalho)."
-    ]
+    ],
+    "image": {
+      "src": img_fundador_5,
+      "alt": "Foto ilustrativa de uma pessoa sorrindo de braços cruzados (TODO: trocar pela foto real de quem criou a Lavare)",
+      "focal": "50% 25%"
+    }
   },
   "team": {
     "eyebrow": "",
@@ -373,7 +382,12 @@ export const site: SiteConfig = {
     "eyebrow": "",
     "title": "Fale com a Lavare",
     "text": "Escolha o que procura e abrimos uma conversa no WhatsApp, com a mensagem pronta para você revisar e enviar.",
-    "slot": "recepção"
+    "slot": "recepção",
+    "image": {
+      "src": img_recepcao_4,
+      "alt": "Foto ilustrativa de atendimento na recepção (TODO: trocar pela foto real da Lavare)",
+      "focal": "62% 30%"
+    }
   },
   "leadInterests": [
     "Roupas do dia a dia",

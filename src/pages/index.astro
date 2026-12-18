@@ -26,7 +26,7 @@ import { site, type SectionName } from '../config/site';
 const registry: Record<SectionName, any> = { hero: Hero, about: About, services: Services, benefits: Benefits, gallery: Gallery, video: VideoSection, universes: Universes, frente1: Frente, frente2: Frente, audience: Audience, founder: Founder, team: Team, lead: LeadForm, testimonials: Testimonials, cta: CtaBand, cta2: CtaBand, faq: FAQ, contact: Contact };
 ---
 <Layout>
-  <Header />
+  <Header tone={site.layout.hero === 'editorial-split' ? 'dark' : 'light'} />
   <main id="conteudo" tabindex="-1">
     {site.sections.map((name) => { const C = registry[name]; return <C which={name} />; })}
   </main>

@@ -1,6 +1,6 @@
 # Verificação — lavanderia-e-perfumaria-lavare
 
-Gerada em 2026-12-18T04:14:43.474Z
+Gerada em 2026-12-18T17:53:37.137Z
 
 **Sem falhas** · 6 pendência(s) de conteúdo · 2 aviso(s)
 
@@ -8,8 +8,8 @@ Gerada em 2026-12-18T04:14:43.474Z
 _nenhum_
 
 ### Pendências (TODO e go-live)
-- foto (recepção)
-- foto (perfil)
+- trocar pela foto real da Lavare)
+- trocar pela foto real de quem criou a Lavare)
 - nome de quem está por trás
 - parágrafo curto sobre quem está por trás da Lavare (nome, trajetória, o que move o trabalho).
 - privacyPolicy (texto da política de privacidade)
@@ -23,5 +23,5 @@ _nenhum_
 - build
 - check (5 pendência(s) TODO)
 - SEO (title, description, Open Graph, JSON-LD, sitemap/robots)
-- teclado (28 elementos focáveis)
+- teclado (31 elementos focáveis)
 - Playwright 375px e 1280px (rotas, overflow, imagens, links WhatsApp/telefone, âncoras, menu, barra mobile, galeria, contraste, teclado, reduced-motion, console/rede)
