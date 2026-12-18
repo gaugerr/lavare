@@ -1,0 +1,7 @@
+---
+import { icons, type IconName } from '../lib/icons';
+interface Props { name?: string; class?: string }
+const { name, class: cls = 'size-6' } = Astro.props;
+const body = name && name in icons ? icons[name as IconName] : '';
+---
+{body && <svg viewBox="0 0 24 24" class={cls} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={body} />}

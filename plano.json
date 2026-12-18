@@ -8,7 +8,7 @@
   "schemaType": "DryCleaningOrLaundry",
   "identidade": "lavare",
   "layout": {
-    "hero": "editorial",
+    "hero": "cinema",
     "services": "editorial",
     "benefits": "bold",
     "testimonials": "cards",
@@ -20,25 +20,20 @@
   },
   "secoes": [
     "hero",
-    "universes",
-    "about",
-    "team",
+    "frente1",
+    "audience",
+    "frente2",
     "lead",
-    "cta",
-    "contact"
+    "founder"
   ],
   "imagens": {
-    "heroExtras": [
-      "pexels-932577.jpg",
-      "pexels-4984537.jpg"
-    ],
+    "heroExtras": [],
     "servicos": {
-      "Lavagem de roupas do dia a dia": "pexels-7691101.jpg",
       "Aromatizadores de ambiente": "pexels-5969414.jpg"
     },
     "galeria": [],
     "logo": "logo-redondo.png",
-    "hero": "pexels-17350298.jpg",
+    "hero": "pexels-932577.jpg",
     "sobre": "pexels-6461392.jpg"
   },
   "videos": {
@@ -67,7 +62,8 @@
     "atualizadoEm": "2026-12-17T18:22:14.217Z"
   },
   "focais": {
-    "pexels-17350298.jpg": "65% 40%"
+    "pexels-17350298.jpg": "65% 40%",
+    "pexels-932577.jpg": "35% 50%"
   },
   "alts": {
     "pexels-17350298.jpg": "Buquê de lavanda sobre papel kraft, ao lado de uma revista",
@@ -80,18 +76,19 @@
   "justificativas": {
     "cor": "Cor da marca pedida pelo usuário (#49316f).",
     "identidade": "Preset próprio lavare: creme, lilás e lavanda de base, roxo #49316F de contraste, Cormorant Garamond + DM Sans, molduras em arco.",
-    "hero": "editorial: composição de revista, serifada grande, fundo claro. Sem foto: moldura reservada. Protótipo do hero separado, para aprovação.",
+    "hero": "cinema: tela cheia, mínima (selo, título, um botão). Hoje com foto de banco; vídeo mudo de fundo assim que houver material (assign <arquivo> hero), com a foto como poster.",
     "services": "universes: duas frentes (lavanderia e perfumaria) em lista editorial, sem cards repetidos.",
     "about": "story: história desde 2006 com moldura reservada para foto do casal dono.",
     "lacunas": "Molduras de foto reservadas (photoSlots) e serviços DEMO: ver .temp/lavare-demo.md. Nada disso pode ser publicado.",
-    "fotos": "Fotos de banco (Pexels) só para a demo; trocar pelas reais do cliente. Pessoas (atendente, donos) seguem como moldura, sem foto de banco."
+    "fotos": "Fotos de banco (Pexels) só para a demo; trocar pelas reais do cliente. Pessoas (atendente, donos) seguem como moldura, sem foto de banco.",
+    "secoes": "Hero → O que fazemos → Quem atendemos → Perfumaria e extras → Atendimento (formulário + foto da recepção) → Quem está por trás (foto redonda). Contato vai no rodapé em colunas; sem faixa de CTA (o formulário já converte)."
   },
   "avisos": [
     "Nenhuma foto utilizável (≥ 800×600): hero e seções visuais ficam sem imagem. Solicitar fotos reais."
   ],
   "template": "astro-base",
   "aprovacao": {
-    "em": "2026-12-17T23:41:21.033Z",
-    "hash": "6922ffd16b10928e"
+    "em": "2026-12-18T01:34:42.696Z",
+    "hash": "e97bb3a5e2603591"
   }
 }

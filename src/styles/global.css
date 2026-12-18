@@ -33,10 +33,12 @@
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .eyebrow { @apply mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-widest before:h-px before:w-8 before:bg-current; color: var(--eyebrow, var(--c-brand)); }
   /* Palavra de destaque em caligrafia (`*assim*` no título); só existe se a identidade define `fonts.script`. */
-  .script { font-family: var(--f-script, inherit); font-style: normal; font-weight: 400; font-size: 1.3em; line-height: 0.8; letter-spacing: 0; }
+  .script { white-space: nowrap; font-family: var(--f-script, inherit); font-style: normal; font-weight: 400; font-size: 1.3em; line-height: 0.8; letter-spacing: 0; }
   /* Degradê da marca: só onde há `--g1/--g2` (identidade com `gradient`). */
   .grad { background: linear-gradient(100deg, var(--g1, var(--c-brand)), var(--g2, var(--c-brand))); color: #fff; }
   html[data-eyebrow='badge'] .eyebrow { @apply w-fit rounded-full px-4 py-1.5 text-xs tracking-[0.14em] before:hidden; font-family: var(--f-heavy, inherit); font-weight: 700; color: #fff !important; background: linear-gradient(100deg, var(--g1), var(--g2)); }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
   .h2 { @apply font-display text-3xl leading-tight sm:text-5xl; }
   .display { @apply font-display tracking-tight text-balance; font-size: clamp(2.6rem, 8.5vw, 5.75rem); line-height: 0.98; }
 

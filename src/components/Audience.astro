@@ -1,0 +1,26 @@
+---
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+import Section from './Section.astro';
+
+const a = site.audience;
+---
+{a.title && (
+  <Section id="atendemos" tone="alt">
+    <div class="mx-auto max-w-2xl text-center" data-reveal="up">
+      <h2 class="h2">{a.title}</h2>
+      {a.text && <p class="mt-4 text-lg text-muted">{a.text}</p>}
+    </div>
+    {a.items.length > 0 && (
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {a.items.map((it, i) => (
+          <li class="rounded-3xl bg-surface/45 p-6" data-reveal="up" style={`--i:${i % 3}`}>
+            <span class="grid size-14 place-items-center rounded-full border border-brand/40 text-brand"><Icon name={it.icon} class="size-7" /></span>
+            <h3 class="mt-5 font-display text-2xl font-semibold leading-tight">{it.title}</h3>
+            <p class="mt-1 text-muted">{it.text}</p>
+          </li>
+        ))}
+      </ul>
+    )}
+  </Section>
+)}

@@ -1,0 +1,48 @@
+---
+// Seção de uma "frente" do negócio (ex.: serviços, perfumaria): introdução (título, texto, botão e foto opcional) e lista com ícones.
+import { site } from '../config/site';
+import { waLink } from '../lib/utils';
+import Button from './Button.astro';
+import FotoPendente from './FotoPendente.astro';
+import Icon from './Icon.astro';
+import Media from './Media.astro';
+import Section from './Section.astro';
+
+const { which = 'frente1' } = Astro.props as { which?: 'frente1' | 'frente2' };
+const f = site.frentes[which === 'frente2' ? 1 : 0];
+const list = f ? site.services.filter((s) => f.kind.includes(s.kind ?? '')) : [];
+const pic = f?.image ?? list.find((s) => s.image)?.image;
+const dark = f?.tone === 'dark';
+const soft = dark ? 'text-dark-ink/80' : 'text-muted';
+const right = f?.side === 'right';
+const wide = list.length > 4;
+---
+{f && f.title && list.length > 0 && (
+  <Section id={f.id} tone={f.tone ?? 'base'} class={dark ? '[--eyebrow:currentColor]' : ''}>
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class:list={[f.photo ? 'lg:col-span-5' : 'lg:col-span-4 lg:sticky lg:top-24 lg:self-start', right && 'lg:order-2']} data-reveal="up">
+        {f.eyebrow && <p class="eyebrow">{f.eyebrow}</p>}
+        <h2 class="h2">{f.title.split('*').map((p, i) => (i % 2 ? <em class="script">{p}</em> : p))}</h2>
+        {f.text && <p class:list={['mt-4 text-lg', soft]}>{f.text}</p>}
+        {f.cta && <Button href={waLink(site.business.whatsapp, f.cta.message)} variant={dark ? 'light' : 'ghost'} arrow class="mt-6">{f.cta.label}</Button>}
+        {f.photo && (
+          <div class="mt-10 max-w-xs">
+            {pic ? <Media image={pic} ratio="4/5" sizes="(min-width:1024px) 25vw, 70vw" zoom /> : site.photoSlots && <FotoPendente label={f.slot} />}
+          </div>
+        )}
+      </div>
+      <ul class:list={['grid content-start gap-x-10', f.photo ? 'lg:col-span-7 lg:self-center' : 'lg:col-span-8', wide && 'sm:grid-cols-2']}>
+        {list.map((s, i) => (
+          <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
+            <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
+            <div>
+              <h3 class="font-display text-2xl font-semibold leading-tight">{s.title}</h3>
+              {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
+              {s.price && <p class="mt-1 text-sm font-semibold">{s.price}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+)}

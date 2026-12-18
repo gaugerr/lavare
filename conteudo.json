@@ -28,34 +28,82 @@
   },
   "services": [
     {
-      "title": "Lavagem de roupas do dia a dia",
-      "description": "Cuidado com as peças do cotidiano.",
-      "kind": "lavanderia"
+      "title": "Roupas do dia a dia",
+      "description": "Camisas, calças, camisetas e peças de uso diário.",
+      "kind": "lavanderia",
+      "icon": "shirt"
+    },
+    {
+      "title": "Roupas sociais e ternos",
+      "description": "Ternos e roupas de ocasião, com cuidado no acabamento.",
+      "kind": "lavanderia",
+      "icon": "suit"
     },
     {
       "title": "Peças delicadas",
-      "description": "Atenção extra a tecidos sensíveis.",
-      "kind": "lavanderia"
+      "description": "Tecidos sensíveis e peças que pedem atenção extra.",
+      "kind": "lavanderia",
+      "icon": "heart"
     },
     {
-      "title": "Edredons e cobertores",
+      "title": "Cobertores e edredons",
       "description": "Para a cama ficar macia e perfumada.",
-      "kind": "lavanderia"
+      "kind": "lavanderia",
+      "icon": "blanket"
+    },
+    {
+      "title": "Tapetes",
+      "description": "Lavagem de tapetes de diferentes tamanhos.",
+      "kind": "lavanderia",
+      "icon": "rug"
+    },
+    {
+      "title": "Cortinas",
+      "description": "Lavagem de cortinas de casas e estabelecimentos.",
+      "kind": "lavanderia",
+      "icon": "curtain"
+    },
+    {
+      "title": "Toalhas e roupas de cama",
+      "description": "Banho, mesa e cama.",
+      "kind": "lavanderia",
+      "icon": "towel"
+    },
+    {
+      "title": "Remoção de manchas",
+      "description": "Tratamento de manchas em certos casos, conforme o tecido e o tipo de mancha.",
+      "kind": "lavanderia",
+      "icon": "drop"
+    },
+    {
+      "title": "Secagem",
+      "description": "Secagem cuidadosa, no ponto certo para cada tecido.",
+      "kind": "lavanderia",
+      "icon": "dryer"
     },
     {
       "title": "Passadoria",
-      "description": "Peças prontas para vestir.",
-      "kind": "lavanderia"
+      "description": "Peças passadas e prontas para vestir.",
+      "kind": "lavanderia",
+      "icon": "iron"
     },
     {
       "title": "Aromatizadores de ambiente",
-      "description": "Perfumaria para casa.",
-      "kind": "perfumaria"
+      "description": "Perfumaria para a casa.",
+      "kind": "perfumaria",
+      "icon": "sparkle"
     },
     {
-      "title": "Home sprays e difusores",
-      "description": "Fragrâncias para os ambientes.",
-      "kind": "perfumaria"
+      "title": "Home sprays",
+      "description": "Fragrâncias para borrifar nos ambientes.",
+      "kind": "perfumaria",
+      "icon": "spray"
+    },
+    {
+      "title": "Difusores de varetas",
+      "description": "Aroma contínuo para a sala, o quarto e o escritório.",
+      "kind": "perfumaria",
+      "icon": "diffuser"
     }
   ],
   "video": null,
@@ -74,51 +122,98 @@
   "whatsappMessage": "Olá! Vim pelo site da Lavare e gostaria de saber mais sobre os serviços.",
   "extras": {
     "photoSlots": true,
-    "universes": {
-      "eyebrow": "",
-      "title": "Roupas bem cuidadas, *casas com aroma*",
-      "items": [
-        {
-          "kind": "lavanderia",
-          "title": "Lavanderia",
-          "text": "Cuidado com roupas e tecidos."
-        },
-        {
-          "kind": "perfumaria",
-          "title": "Perfumaria",
-          "text": "Fragrâncias para a casa."
-        }
-      ]
-    },
-    "team": {
-      "eyebrow": "",
-      "title": "Quem cuida da Lavare",
-      "people": [
-        {
-          "role": "Atendimento",
-          "name": "",
-          "text": ""
-        },
-        {
-          "role": "Donos da Lavare",
-          "name": "",
-          "text": ""
-        }
-      ]
-    },
     "lead": {
       "eyebrow": "",
-      "title": "Conte o que você precisa",
-      "text": "Escolha o que procura e abrimos uma conversa no WhatsApp da Lavare, com a mensagem pronta para você revisar e enviar."
+      "title": "Fale com a Lavare",
+      "text": "Escolha o que procura e abrimos uma conversa no WhatsApp, com a mensagem pronta para você revisar e enviar.",
+      "slot": "recepção"
     },
     "layout": {
-      "header": "pill"
+      "header": "minimal"
     },
     "about": {
       "tone": "alt"
     },
-    "cta": {
-      "variant": "bar"
+    "seo": {
+      "ogImage": "/og.jpg"
+    },
+    "url": "https://lavare.pages.dev",
+    "frentes": [
+      {
+        "id": "servicos",
+        "nav": "Serviços",
+        "title": "Serviços",
+        "text": "Lavamos roupas, cobertores, ternos, tapetes e muito mais. Valores sob consulta.",
+        "kind": [
+          "lavanderia"
+        ],
+        "slot": "lavanderia",
+        "photo": false,
+        "cta": {
+          "label": "Consultar valores",
+          "message": "Olá! Gostaria de consultar os valores dos serviços de lavanderia."
+        },
+        "side": "left",
+        "tone": "base"
+      },
+      {
+        "id": "perfumaria",
+        "nav": "Perfumaria",
+        "title": "Perfumaria *para a casa*",
+        "text": "Fragrâncias para os ambientes da sua casa.",
+        "kind": [
+          "perfumaria"
+        ],
+        "slot": "perfumaria",
+        "photo": true,
+        "side": "right",
+        "tone": "dark"
+      }
+    ],
+    "audience": {
+      "title": "Para quem",
+      "text": "Atendemos pessoas e estabelecimentos em Erechim e região.",
+      "items": [
+        {
+          "icon": "home",
+          "title": "Pessoas e famílias",
+          "text": "Roupas, cobertores, tapetes e peças delicadas de casa."
+        },
+        {
+          "icon": "utensils",
+          "title": "Restaurantes e bares",
+          "text": "Toalhas de mesa, guardanapos e aventais."
+        },
+        {
+          "icon": "bed",
+          "title": "Hotéis e pousadas",
+          "text": "Roupas de cama e toalhas de banho."
+        },
+        {
+          "icon": "cross",
+          "title": "Salões e clínicas",
+          "text": "Toalhas e roupas de trabalho."
+        },
+        {
+          "icon": "briefcase",
+          "title": "Escritórios e comércios",
+          "text": "Uniformes, cortinas e tapetes do estabelecimento."
+        },
+        {
+          "icon": "cake",
+          "title": "Festas e eventos",
+          "text": "Toalhas e peças para celebrações."
+        }
+      ]
+    },
+    "founder": {
+      "title": "Quem está por trás da Lavare",
+      "role": "Lavare",
+      "name": "",
+      "text": [
+        "Lavanderia e perfumaria em Erechim, no mercado desde 2006.",
+        "TODO: parágrafo curto sobre quem está por trás da Lavare (nome, trajetória, o que move o trabalho)."
+      ]
     }
   }
 }

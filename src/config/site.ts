@@ -1,10 +1,7 @@
 import img_logo_redondo_0 from '../assets/logo-redondo.png';
-import img_pexels_17350298_1 from '../assets/pexels-17350298.jpg';
-import img_pexels_932577_2 from '../assets/pexels-932577.jpg';
-import img_pexels_4984537_3 from '../assets/pexels-4984537.jpg';
-import img_pexels_6461392_4 from '../assets/pexels-6461392.jpg';
-import img_pexels_7691101_5 from '../assets/pexels-7691101.jpg';
-import img_pexels_5969414_6 from '../assets/pexels-5969414.jpg';
+import img_pexels_932577_1 from '../assets/pexels-932577.jpg';
+import img_pexels_6461392_2 from '../assets/pexels-6461392.jpg';
+import img_pexels_5969414_3 from '../assets/pexels-5969414.jpg';
 /**
  * Única fonte de dados do site. Preencher SOMENTE com informações reais do cliente.
  * - Obrigatórios vazios (nome, WhatsApp, headline/subheadline do hero, SEO title/description,
@@ -17,7 +14,7 @@ import img_pexels_5969414_6 from '../assets/pexels-5969414.jpg';
 import type { Colors, Fonts, Identity, IdentityName } from '../identities';
 
 export type Day = 'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
-export type SectionName = 'hero' | 'about' | 'services' | 'benefits' | 'gallery' | 'video' | 'testimonials' | 'universes' | 'team' | 'lead' | 'cta' | 'cta2' | 'faq' | 'contact';
+export type SectionName = 'hero' | 'about' | 'services' | 'benefits' | 'gallery' | 'video' | 'testimonials' | 'universes' | 'frente1' | 'frente2' | 'audience' | 'founder' | 'team' | 'lead' | 'cta' | 'cta2' | 'faq' | 'contact';
 /** Faixa comercial entre seções. `title` vazio = faixa omitida. */
 export interface CtaConfig { variant: 'solid' | 'photo' | 'split' | 'bar'; title: string; text?: string; label?: string; image?: MediaImage | null }
 /** `alt` obrigatório (descreva a foto real). `focal`: ponto focal do recorte, ex. '50% 30%'. `width/height` só para URL de public/. */
@@ -39,13 +36,13 @@ export interface SiteConfig {
   sections: SectionName[]; // ordem e presença das seções
   /** Variantes de layout; novas variantes entram nas uniões abaixo. */
   layout: {
-    hero: 'fullbleed' | 'split' | 'editorial';
+    hero: 'fullbleed' | 'split' | 'editorial' | 'cinema'; // cinema: tela cheia (foto ou vídeo mudo), só selo, título e um botão
     services: 'bento' | 'cards' | 'editorial';
     benefits: 'sticky' | 'mosaic' | 'bold';
     testimonials: 'featured' | 'cards' | 'columns';
     gallery: 'mosaic' | 'strip';
     about: 'story' | 'banner' | 'editorial';
-    header?: 'bar' | 'pill'; // pill = cabeçalho flutuante em cápsula, sobre o hero
+    header?: 'bar' | 'minimal'; // minimal = só logo, nome ao centro e botão de menu; transparente sobre o hero
   };
   mobileBar: boolean; // barra fixa mobile: WhatsApp + ligar
   motion: { progress: boolean }; // barra de progresso de scroll
@@ -79,13 +76,19 @@ export interface SiteConfig {
     video?: VideoSource | null; // vídeo de fundo (só no hero 'fullbleed'): mudo, em loop, sob demanda
 
   };
-  services: { title: string; description: string; price?: string; image?: MediaImage; kind?: string }[];
+  services: { title: string; description: string; price?: string; image?: MediaImage; kind?: string; icon?: string }[];
   /** Seção `universes`: duas ou mais frentes do negócio; cada item lista os `services` com o mesmo `kind`. */
   universes: { eyebrow: string; title: string; lede?: string; items: { kind: string; title: string; text: string; image?: MediaImage | null }[] };
+  /** Seções `frente1`/`frente2`: uma frente do negócio cada (foto de um lado, lista de `services` com `kind` em `kind` do outro). */
+  frentes: { id: string; nav: string; eyebrow?: string; title: string; text: string; kind: string[]; slot: string; image?: MediaImage | null; photo?: boolean; cta?: { label: string; message: string }; side?: 'left' | 'right'; tone?: 'base' | 'alt' | 'dark' }[];
+  /** Seção `audience`: para quem o negócio atende. */
+  audience: { title: string; text: string; items: { title: string; text: string; icon?: string }[] };
+  /** Seção `founder`: foto redonda de quem está por trás e um parágrafo curto (só texto real). */
+  founder: { title: string; role: string; name: string; text: string[]; image?: MediaImage | null };
   /** Seção `team`: pessoas reais (atendimento, donos). Sem `image`, mostra a moldura reservada se `photoSlots`. */
   team: { eyebrow: string; title: string; people: { role: string; name: string; text?: string; image?: MediaImage | null }[] };
   /** Seção `lead`: formulário que abre o WhatsApp com a escolha do visitante (nada é enviado ou guardado). */
-  lead: { eyebrow: string; title: string; text: string };
+  lead: { eyebrow: string; title: string; text: string; image?: MediaImage | null; slot?: string };
   leadInterests: string[];
   /** true = onde falta foto real aparece uma moldura marcada "TODO: foto" (bloqueia o `check`, só para preview). */
   photoSlots: boolean;
@@ -111,28 +114,27 @@ export const site: SiteConfig = {
   "identity": "lavare",
   "sections": [
     "hero",
-    "universes",
-    "about",
-    "team",
+    "frente1",
+    "audience",
+    "frente2",
     "lead",
-    "cta",
-    "contact"
+    "founder"
   ],
   "layout": {
-    "hero": "editorial",
+    "hero": "cinema",
     "services": "editorial",
     "benefits": "bold",
     "testimonials": "cards",
     "gallery": "strip",
     "about": "story",
-    "header": "pill"
+    "header": "minimal"
   },
   "mobileBar": true,
   "motion": {
     "progress": true
   },
   "indexable": false,
-  "url": "",
+  "url": "https://lavare.pages.dev",
   "lang": "pt-BR",
   "business": {
     "name": "Lavanderia Lavare",
@@ -183,7 +185,7 @@ export const site: SiteConfig = {
   "seo": {
     "title": "Lavanderia e perfumaria em Erechim | Lavare",
     "description": "Lavanderia e perfumaria para casa em Erechim/RS. Desde 2006 cuidando de roupas e ambientes. Fale com a Lavare pelo WhatsApp.",
-    "ogImage": ""
+    "ogImage": "/og.jpg"
   },
   "hero": {
     "eyebrow": "Lavanderia e perfumaria em Erechim",
@@ -191,105 +193,197 @@ export const site: SiteConfig = {
     "subheadline": "Da delicadeza de uma roupa bem cuidada ao perfume que transforma sua casa. Há quase duas décadas, a Lavare faz parte desses pequenos momentos.",
     "ctaLabel": "Chamar no WhatsApp",
     "image": {
-      "src": img_pexels_17350298_1,
-      "alt": "Buquê de lavanda sobre papel kraft, ao lado de uma revista",
-      "focal": "65% 40%"
-    },
-    "images": [
-      {
-        "src": img_pexels_932577_2,
-        "alt": "Frasco de vidro com rolha e flores secas de lavanda sobre superfície cinza"
-      },
-      {
-        "src": img_pexels_4984537_3,
-        "alt": "Flores de lavanda em close, sobre superfície clara"
-      }
-    ]
+      "src": img_pexels_932577_1,
+      "alt": "Frasco de vidro com rolha e flores secas de lavanda sobre superfície cinza",
+      "focal": "35% 50%"
+    }
   },
   "services": [
     {
-      "title": "Lavagem de roupas do dia a dia",
-      "description": "Cuidado com as peças do cotidiano.",
+      "title": "Roupas do dia a dia",
+      "description": "Camisas, calças, camisetas e peças de uso diário.",
       "kind": "lavanderia",
-      "image": {
-        "src": img_pexels_7691101_5,
-        "alt": "Toalhas brancas dobradas e empilhadas"
-      }
+      "icon": "shirt"
+    },
+    {
+      "title": "Roupas sociais e ternos",
+      "description": "Ternos e roupas de ocasião, com cuidado no acabamento.",
+      "kind": "lavanderia",
+      "icon": "suit"
     },
     {
       "title": "Peças delicadas",
-      "description": "Atenção extra a tecidos sensíveis.",
-      "kind": "lavanderia"
+      "description": "Tecidos sensíveis e peças que pedem atenção extra.",
+      "kind": "lavanderia",
+      "icon": "heart"
     },
     {
-      "title": "Edredons e cobertores",
+      "title": "Cobertores e edredons",
       "description": "Para a cama ficar macia e perfumada.",
-      "kind": "lavanderia"
+      "kind": "lavanderia",
+      "icon": "blanket"
+    },
+    {
+      "title": "Tapetes",
+      "description": "Lavagem de tapetes de diferentes tamanhos.",
+      "kind": "lavanderia",
+      "icon": "rug"
+    },
+    {
+      "title": "Cortinas",
+      "description": "Lavagem de cortinas de casas e estabelecimentos.",
+      "kind": "lavanderia",
+      "icon": "curtain"
+    },
+    {
+      "title": "Toalhas e roupas de cama",
+      "description": "Banho, mesa e cama.",
+      "kind": "lavanderia",
+      "icon": "towel"
+    },
+    {
+      "title": "Remoção de manchas",
+      "description": "Tratamento de manchas em certos casos, conforme o tecido e o tipo de mancha.",
+      "kind": "lavanderia",
+      "icon": "drop"
+    },
+    {
+      "title": "Secagem",
+      "description": "Secagem cuidadosa, no ponto certo para cada tecido.",
+      "kind": "lavanderia",
+      "icon": "dryer"
     },
     {
       "title": "Passadoria",
-      "description": "Peças prontas para vestir.",
-      "kind": "lavanderia"
+      "description": "Peças passadas e prontas para vestir.",
+      "kind": "lavanderia",
+      "icon": "iron"
     },
     {
       "title": "Aromatizadores de ambiente",
-      "description": "Perfumaria para casa.",
+      "description": "Perfumaria para a casa.",
       "kind": "perfumaria",
+      "icon": "sparkle",
       "image": {
-        "src": img_pexels_5969414_6,
+        "src": img_pexels_5969414_3,
         "alt": "Difusor de ambiente com varetas de madeira em frasco de vidro"
       }
     },
     {
-      "title": "Home sprays e difusores",
-      "description": "Fragrâncias para os ambientes.",
-      "kind": "perfumaria"
+      "title": "Home sprays",
+      "description": "Fragrâncias para borrifar nos ambientes.",
+      "kind": "perfumaria",
+      "icon": "spray"
+    },
+    {
+      "title": "Difusores de varetas",
+      "description": "Aroma contínuo para a sala, o quarto e o escritório.",
+      "kind": "perfumaria",
+      "icon": "diffuser"
     }
   ],
   "universes": {
     "eyebrow": "",
-    "title": "Roupas bem cuidadas, *casas com aroma*",
+    "title": "",
+    "items": []
+  },
+  "frentes": [
+    {
+      "id": "servicos",
+      "nav": "Serviços",
+      "title": "Serviços",
+      "text": "Lavamos roupas, cobertores, ternos, tapetes e muito mais. Valores sob consulta.",
+      "kind": [
+        "lavanderia"
+      ],
+      "slot": "lavanderia",
+      "photo": false,
+      "cta": {
+        "label": "Consultar valores",
+        "message": "Olá! Gostaria de consultar os valores dos serviços de lavanderia."
+      },
+      "side": "left",
+      "tone": "base"
+    },
+    {
+      "id": "perfumaria",
+      "nav": "Perfumaria",
+      "title": "Perfumaria *para a casa*",
+      "text": "Fragrâncias para os ambientes da sua casa.",
+      "kind": [
+        "perfumaria"
+      ],
+      "slot": "perfumaria",
+      "photo": true,
+      "side": "right",
+      "tone": "dark"
+    }
+  ],
+  "audience": {
+    "title": "Para quem",
+    "text": "Atendemos pessoas e estabelecimentos em Erechim e região.",
     "items": [
       {
-        "kind": "lavanderia",
-        "title": "Lavanderia",
-        "text": "Cuidado com roupas e tecidos."
+        "icon": "home",
+        "title": "Pessoas e famílias",
+        "text": "Roupas, cobertores, tapetes e peças delicadas de casa."
       },
       {
-        "kind": "perfumaria",
-        "title": "Perfumaria",
-        "text": "Fragrâncias para a casa."
+        "icon": "utensils",
+        "title": "Restaurantes e bares",
+        "text": "Toalhas de mesa, guardanapos e aventais."
+      },
+      {
+        "icon": "bed",
+        "title": "Hotéis e pousadas",
+        "text": "Roupas de cama e toalhas de banho."
+      },
+      {
+        "icon": "cross",
+        "title": "Salões e clínicas",
+        "text": "Toalhas e roupas de trabalho."
+      },
+      {
+        "icon": "briefcase",
+        "title": "Escritórios e comércios",
+        "text": "Uniformes, cortinas e tapetes do estabelecimento."
+      },
+      {
+        "icon": "cake",
+        "title": "Festas e eventos",
+        "text": "Toalhas e peças para celebrações."
       }
+    ]
+  },
+  "founder": {
+    "title": "Quem está por trás da Lavare",
+    "role": "Lavare",
+    "name": "",
+    "text": [
+      "Lavanderia e perfumaria em Erechim, no mercado desde 2006.",
+      "TODO: parágrafo curto sobre quem está por trás da Lavare (nome, trajetória, o que move o trabalho)."
     ]
   },
   "team": {
     "eyebrow": "",
-    "title": "Quem cuida da Lavare",
-    "people": [
-      {
-        "role": "Atendimento",
-        "name": "",
-        "text": ""
-      },
-      {
-        "role": "Donos da Lavare",
-        "name": "",
-        "text": ""
-      }
-    ]
+    "title": "",
+    "people": []
   },
   "lead": {
     "eyebrow": "",
-    "title": "Conte o que você precisa",
-    "text": "Escolha o que procura e abrimos uma conversa no WhatsApp da Lavare, com a mensagem pronta para você revisar e enviar."
+    "title": "Fale com a Lavare",
+    "text": "Escolha o que procura e abrimos uma conversa no WhatsApp, com a mensagem pronta para você revisar e enviar.",
+    "slot": "recepção"
   },
   "leadInterests": [
-    "Lavagem de roupas do dia a dia",
+    "Roupas do dia a dia",
+    "Roupas sociais e ternos",
     "Peças delicadas",
-    "Edredons e cobertores",
-    "Passadoria",
-    "Aromatizadores de ambiente",
-    "Home sprays e difusores"
+    "Cobertores e edredons",
+    "Tapetes",
+    "Cortinas",
+    "Toalhas e roupas de cama",
+    "Remoção de manchas"
   ],
   "photoSlots": true,
   "benefits": [],
@@ -315,13 +409,13 @@ export const site: SiteConfig = {
       "TODO: história da Lavare contada pelos donos (origem, valores, rosto da marca)."
     ],
     "image": {
-      "src": img_pexels_6461392_4,
+      "src": img_pexels_6461392_2,
       "alt": "Roupas de linho dobradas sobre uma mesa, com espigas secas ao fundo"
     },
     "tone": "alt"
   },
   "cta": {
-    "variant": "bar",
+    "variant": "solid",
     "title": "*Fale* com a Lavare",
     "text": "Chame no WhatsApp e conte o que você precisa.",
     "label": "Chamar no WhatsApp"

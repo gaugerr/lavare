@@ -1,6 +1,8 @@
 ---
 import { site } from '../config/site';
 import { digits, waLink } from '../lib/utils';
+import FotoPendente from './FotoPendente.astro';
+import Media from './Media.astro';
 
 const wa = digits(site.business.whatsapp);
 const interests = site.leadInterests;
@@ -8,20 +10,28 @@ const l = site.lead;
 const fallback = waLink(site.business.whatsapp, site.whatsappMessage);
 const hours = site.business.hours.map((h) => `${h.label}: ${h.opens}–${h.closes}`).join(' · ');
 const MAX_PICKS = 3, MAX_MSG = 300, MAX_NAME = 60;
-const field = 'mt-2 block w-full rounded-box border-2 border-brand/60 bg-surface/45 px-4 py-3 text-base text-ink placeholder:text-muted/80 hover:border-brand focus:border-brand aria-[invalid=true]:border-[#6b1a10]';
+const field = 'mt-2 block w-full rounded-box border-2 border-brand/60 bg-surface/45 px-4 py-3 text-base text-ink placeholder:text-muted hover:border-brand focus:border-brand aria-[invalid=true]:border-[#6b1a10]';
 const hint = 'mt-1.5 text-sm text-muted';
 const err = 'mt-1.5 min-h-5 text-sm font-medium text-[#6b1a10]';
 ---
 {wa && l.title && (
   <section id="atendimento" class="bg-alt py-16 sm:py-24" aria-labelledby="atendimento-titulo">
     <div class="wrap grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-      <div class="lg:col-span-5" data-reveal="up">
-        {l.eyebrow && <p class="eyebrow">{l.eyebrow}</p>}
-        <h2 class="h2" id="atendimento-titulo">{l.title}</h2>
-        {l.text && <p class="mt-4 text-lg text-muted">{l.text}</p>}
-        {hours && <p class="mt-6 border-l-2 border-brand pl-4 text-sm text-muted">Horário de atendimento<br />{hours}</p>}
-      </div>
-      <form class="box border-2 border-brand p-6 sm:p-9 lg:col-span-7" data-lead-form data-wa={wa} data-max-picks={MAX_PICKS} data-reveal="up" style="--i:1" autocomplete="on" novalidate>
+      {(l.image || site.photoSlots) && (
+        <div class="lg:col-span-5" data-reveal="up">
+          {l.image
+            ? <Media image={l.image} ratio="4/5" sizes="(min-width:1024px) 40vw, 100vw" zoom />
+            : <FotoPendente label={l.slot ?? 'atendimento'} />}
+        </div>
+      )}
+      <div class:list={[l.image || site.photoSlots ? 'lg:col-span-7' : 'lg:col-span-12']}>
+        <div class="mb-8" data-reveal="up">
+          {l.eyebrow && <p class="eyebrow">{l.eyebrow}</p>}
+          <h2 class="h2" id="atendimento-titulo">{l.title}</h2>
+          {l.text && <p class="mt-4 max-w-xl text-lg text-muted">{l.text}</p>}
+          {hours && <p class="mt-5 border-l-2 border-brand pl-4 text-sm text-muted">Horário de atendimento<br />{hours}</p>}
+        </div>
+      <form class="box border-2 border-brand p-6 sm:p-9" data-lead-form data-wa={wa} data-max-picks={MAX_PICKS} data-reveal="up" style="--i:1" autocomplete="on" novalidate>
         <div>
           <label class="block font-semibold" for="lead-nome">Seu nome</label>
           <input id="lead-nome" name="nome" type="text" required minlength="2" maxlength={MAX_NAME} autocomplete="name" placeholder="Ex.: Maria Souza" aria-describedby="lead-nome-hint lead-nome-erro" class={field} />
@@ -56,6 +66,7 @@ const err = 'mt-1.5 min-h-5 text-sm font-medium text-[#6b1a10]';
         <p class="mt-2 max-w-[30rem] text-[0.8125rem] leading-relaxed text-muted">Nada é guardado neste site: seu nome e suas escolhas só abrem a conversa no WhatsApp, e a mensagem é enviada por você.</p>
         <noscript><p class="mt-3 text-sm">Com o JavaScript desligado, <a href={fallback} class="underline">fale pelo WhatsApp</a>.</p></noscript>
       </form>
+      </div>
     </div>
   </section>
 )}

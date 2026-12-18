@@ -1,0 +1,25 @@
+/** Ícones de traço (24×24, stroke 1.5, currentColor). Desenhados para o template; cada valor é o miolo do <svg>. */
+export const icons = {
+  shirt: '<path d="M9 4 4 6.5 5.5 10 8 9v11h8V9l2.5 1L20 6.5 15 4c-.5 1.2-1.6 2-3 2s-2.5-.8-3-2z"/>',
+  suit: '<path d="M8 3 4 6v14h16V6l-4-3-4 7z"/><path d="M12 10v10M9.5 15h.01"/>',
+  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/>',
+  blanket: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M3 14h18M8 6v4"/>',
+  rug: '<rect x="4" y="5" width="16" height="14" rx="1"/><rect x="7.5" y="8.5" width="9" height="7"/><path d="M2 7.5h2M2 12h2M2 16.5h2M20 7.5h2M20 12h2M20 16.5h2"/>',
+  curtain: '<path d="M3 4.5h18M6 4.5c1 5 1 10-.5 15M12 4.5v15M18 4.5c-1 5-1 10 .5 15"/>',
+  towel: '<path d="M5 4h14v5H5z"/><path d="M5 9v10M9 9v10M15 9v10M19 9v10"/>',
+  drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5A2.5 2.5 0 0 0 12 17"/>',
+  dryer: '<circle cx="12" cy="12" r="9"/><path d="M7.5 10c2-2 4.5 2 9 0M7.5 14c2-2 4.5 2 9 0"/>',
+  iron: '<path d="M3 18h16a2 2 0 0 0 2-2c0-4-3-8-8-8H8c-3 0-5 3-5 10z"/><path d="M8 13h5"/>',
+  sparkle: '<path d="M12 3c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7z"/><path d="M19 17v4M17 19h4"/>',
+  spray: '<path d="M10 3h4v3h-4z"/><path d="M8 6h8v14a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/><path d="M8 12h8M17 9h3M17 6.5l2.5-1"/>',
+  diffuser: '<path d="M8.5 21h7v-8h-7z"/><path d="M10 13v-2h4v2M12 11V3M10.5 11 8 5M13.5 11 16 5"/>',
+  home: '<path d="M3 11 12 3l9 8M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .3 5 2.5 5 5.8"/>',
+  utensils: '<path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2 1-3 4-3 8h3"/>',
+  bed: '<path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.7"/>',
+  store: '<path d="M4 8h16l-1-4H5z"/><path d="M5 8v12h14V8M10 20v-6h4v6"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+  cross: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  cake: '<path d="M4 20h16v-7H4zM4 16.5c2 1.5 4 1.5 6 0s4-1.5 6 0 3 1.2 4 .5M12 13V9M12 9c-1-1.5 0-2.5 0-4 1 1.2 1 2.5 0 4z"/>',
+} as const;
+export type IconName = keyof typeof icons;

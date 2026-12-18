@@ -11,41 +11,51 @@ const addr = [[a.street, a.district].filter(Boolean).join(' – '), [[a.city, a.
 const social = [['Instagram', b.social.instagram], ['Facebook', b.social.facebook]].filter(([, u]) => u);
 const head = 'text-sm font-semibold opacity-70';
 ---
-<footer class="bg-dark pb-24 pt-12 text-dark-ink">
-  <div class="wrap grid gap-10 text-sm md:grid-cols-12">
-    <div class="md:col-span-5">
-      <p class="font-display text-xl">{todo(b.name, 'business.name')}</p>
+<footer id={site.sections.includes('contact') ? undefined : 'contato'} class="bg-dark pb-24 pt-10 text-dark-ink md:pb-10">
+  <div class="wrap grid grid-cols-2 gap-x-6 gap-y-8 text-sm md:grid-cols-12">
+    <div class="col-span-2 md:col-span-3">
+      <p class="font-display text-2xl">{todo(b.name, 'business.name')}</p>
       {b.legalName && <p class="mt-1 opacity-80">{b.legalName}</p>}
       {b.cnpj && <p class="mt-1 opacity-80">CNPJ {b.cnpj}</p>}
-      {addr.length > 0 && <p class="mt-3 opacity-80">{addr.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}
-      {b.phone && <p class="mt-1 opacity-80"><a href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} class="inline-flex min-h-11 items-center hover:underline md:min-h-8">{b.phone}</a></p>}
-      <p class="mt-3 opacity-60">© {new Date().getFullYear()}</p>
+      {site.business.description && <p class="mt-3 max-w-xs opacity-80">{site.business.description}</p>}
     </div>
-    <nav aria-label="Sumário" class="md:col-span-4">
+    <nav aria-label="Sumário" class="md:col-span-2">
       <p class={head}>Navegação</p>
-      <ul class="mt-4 grid gap-1">
+      <ul class="mt-3 grid content-start gap-0.5">
         {navLinks.map(([l, h]) => <li><a href={h} class="inline-flex min-h-11 items-center hover:underline md:min-h-0 md:py-1">{l}</a></li>)}
       </ul>
     </nav>
     <div class="md:col-span-3">
-      {social.length > 0 && (
-        <>
-          <p class={head}>Redes</p>
-          <ul class="mb-6 mt-4 grid gap-1">
-            {social.map(([n, u]) => <li><a href={u} rel="noopener" class="inline-flex min-h-11 items-center hover:underline md:min-h-0 md:py-1">{n}</a></li>)}
-          </ul>
-        </>
-      )}
-      {site.privacyUrl && (
-        <a href={site.privacyUrl} class="inline-flex min-h-11 items-center rounded-box border border-current/30 px-4 font-medium transition-colors hover:bg-dark-ink hover:text-dark">Privacidade de dados</a>
-      )}
+      <p class={head}>Contato</p>
+      <ul class="mt-3 grid content-start gap-1 opacity-90">
+        {addr.length > 0 && <li>{addr.map((l, i) => <>{i > 0 && <br />}{l}</>)}{b.mapsUrl && <><br /><a href={b.mapsUrl} rel="noopener" class="underline underline-offset-4">Ver no mapa</a></>}</li>}
+        {b.phone && <li><a href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} class="inline-flex min-h-11 items-center hover:underline md:min-h-8">{b.phone}</a></li>}
+        {b.whatsapp && <li><a href={waLink(b.whatsapp, site.whatsappMessage)} class="inline-flex min-h-11 items-center hover:underline md:min-h-8">WhatsApp</a></li>}
+        {b.email && <li><a href={`mailto:${b.email}`} class="inline-flex min-h-11 items-center hover:underline md:min-h-8">{b.email}</a></li>}
+      </ul>
     </div>
+    {b.hours.length > 0 && (
+      <div class="md:col-span-2">
+        <p class={head}>Horários</p>
+        <ul class="mt-3 grid content-start gap-1 opacity-90">{b.hours.map((h) => <li>{h.label}<br />{h.opens}–{h.closes}</li>)}</ul>
+      </div>
+    )}
+    {social.length > 0 && (
+      <div class="md:col-span-2">
+        <p class={head}>Redes</p>
+        <ul class="mt-3 grid content-start gap-0.5">
+          {social.map(([n, u]) => <li><a href={u} rel="noopener" class="inline-flex min-h-11 items-center hover:underline md:min-h-0 md:py-1">{n}</a></li>)}
+        </ul>
+      </div>
+    )}
   </div>
-  {c.enabled && (
-    <div class="wrap mt-10"><div class="border-t border-current/15 pt-5 text-xs">
-      <a href={creditHref} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 sm:min-h-8">
+  <div class="wrap mt-8"><div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-current/15 pt-4 text-xs">
+    <span class="opacity-70">© {new Date().getFullYear()} {todo(b.name, 'business.name')}</span>
+    {site.privacyUrl && <a href={site.privacyUrl} class="inline-flex min-h-11 items-center underline-offset-4 opacity-80 hover:underline md:min-h-8">Privacidade de dados</a>}
+    {c.enabled && (
+      <a href={creditHref} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 md:min-h-8">
         {c.label} <span class="font-semibold underline decoration-current/40 underline-offset-4">{c.name}</span>
       </a>
-    </div></div>
-  )}
+    )}
+  </div></div>
 </footer>

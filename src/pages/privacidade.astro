@@ -14,9 +14,9 @@ const date = /^\d{4}-\d{2}-\d{2}$/.test(d)
   : d;
 ---
 <Layout path="/privacidade" title={`Privacidade de dados | ${todo(site.business.name, 'business.name')}`} jsonLd={false}>
-  <Header />
+  <Header tone="dark" />
   <main id="conteudo" tabindex="-1">
-    <section class:list={['bg-alt pb-14 sm:pb-20', site.layout.header === 'pill' ? 'pt-28' : 'pt-14 sm:pt-20']}>
+    <section class:list={['bg-alt pb-14 sm:pb-20', site.layout.header === 'minimal' ? 'pt-28' : 'pt-14 sm:pt-20']}>
       <div class="wrap max-w-3xl">
         <p class="eyebrow" data-intro style="--i:0">Legal</p>
         <h1 class="font-display text-4xl leading-tight text-balance sm:text-6xl" data-intro style="--i:1">Privacidade de dados</h1>
