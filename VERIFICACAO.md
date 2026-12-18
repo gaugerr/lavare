@@ -1,6 +1,6 @@
 # Verificação — lavanderia-e-perfumaria-lavare
 
-Gerada em 2026-12-18T03:53:30.715Z
+Gerada em 2026-12-18T04:14:43.474Z
 
 **Sem falhas** · 6 pendência(s) de conteúdo · 2 aviso(s)
 

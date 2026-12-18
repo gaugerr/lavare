@@ -24,9 +24,9 @@ const { tone = 'light' } = Astro.props;
         <a href="/" class="absolute inset-x-0 mx-auto w-fit text-center text-[0.8125rem] font-bold uppercase tracking-[0.2em] [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] sm:text-sm" style="font-family:var(--f-heavy,var(--f-body))">{todo(site.business.name, 'business.name')}</a>
       </div>
     </header>
-    <div class="fixed right-4 top-5 z-50 sm:right-6">
+    <div class="fixed right-4 top-4 z-50 sm:right-6">
       <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"
-        class="flex size-10 flex-col items-center justify-center gap-[5px] rounded-full text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_4px_14px_rgb(0_0_0/0.18)] ring-1 ring-white/30 bg-[rgb(58_39_96/0.9)] supports-[backdrop-filter]:bg-[rgb(58_39_96/0.7)] supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 [@media(prefers-reduced-transparency:reduce)]:bg-[rgb(58_39_96)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
+        class="flex size-11 flex-col items-center justify-center gap-[5px] rounded-full text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_4px_14px_rgb(0_0_0/0.18)] ring-1 ring-white/30 bg-[rgb(58_39_96/0.9)] supports-[backdrop-filter]:bg-[rgb(58_39_96/0.7)] supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 [@media(prefers-reduced-transparency:reduce)]:bg-[rgb(58_39_96)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
         <span class="menu-bar !w-4"></span><span class="menu-bar !w-4"></span>
       </button>
       <nav id="menu" aria-label="Principal" class="menu-panel !right-0 !mt-3 !w-[min(15rem,calc(100vw-2rem))] !rounded-3xl !border-white/25 !p-3 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_18px_40px_rgb(20_10_40/0.35)] !bg-[rgb(58_39_96/0.9)] supports-[backdrop-filter]:!bg-[rgb(58_39_96/0.7)] supports-[backdrop-filter]:backdrop-blur-xl supports-[backdrop-filter]:backdrop-saturate-150 [@media(prefers-reduced-transparency:reduce)]:!bg-[rgb(58_39_96)] [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none">
@@ -72,5 +72,5 @@ const { tone = 'light' } = Astro.props;
     const t = e.target as Element;
     if (btn && !btn.contains(t) && (!t.closest('#menu') || t.closest('a'))) set(false);
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn?.focus(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
 </script>

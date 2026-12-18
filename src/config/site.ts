@@ -263,7 +263,7 @@ export const site: SiteConfig = {
       "title": "Aromatizadores de ambiente",
       "description": "Perfumaria para a casa.",
       "kind": "perfumaria",
-      "icon": "sparkle",
+      "icon": "home",
       "image": {
         "src": img_pexels_5969414_3,
         "alt": "Difusor de ambiente com varetas de madeira em frasco de vidro"

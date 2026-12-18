@@ -11,7 +11,7 @@ const addr = [[a.street, a.district].filter(Boolean).join(' – '), [[a.city, a.
 const social = [['Instagram', b.social.instagram], ['Facebook', b.social.facebook]].filter(([, u]) => u);
 const head = 'text-sm font-semibold opacity-70';
 ---
-<footer id={site.sections.includes('contact') ? undefined : 'contato'} class="bg-dark pb-24 pt-10 text-dark-ink md:pb-10">
+<footer id={site.sections.includes('contact') ? undefined : 'contato'} class="bg-dark pb-24 pt-10 text-dark-ink md:pb-24">
   <div class="wrap grid grid-cols-2 gap-x-6 gap-y-8 text-sm md:grid-cols-12">
     <div class="col-span-2 md:col-span-3">
       <p class="font-display text-2xl">{todo(b.name, 'business.name')}</p>
@@ -28,7 +28,7 @@ const head = 'text-sm font-semibold opacity-70';
     <div class="md:col-span-3">
       <p class={head}>Contato</p>
       <ul class="mt-3 grid content-start gap-1 opacity-90">
-        {addr.length > 0 && <li>{addr.map((l, i) => <>{i > 0 && <br />}{l}</>)}{b.mapsUrl && <><br /><a href={b.mapsUrl} rel="noopener" class="underline underline-offset-4">Ver no mapa</a></>}</li>}
+        {addr.length > 0 && <li>{addr.map((l, i) => <>{i > 0 && <br />}{l}</>)}{b.mapsUrl && <><br /><a href={b.mapsUrl} rel="noopener" class="inline-flex min-h-11 items-center underline underline-offset-4 md:min-h-0">Ver no mapa</a></>}</li>}
         {b.phone && <li><a href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} class="inline-flex min-h-11 items-center hover:underline md:min-h-8">{b.phone}</a></li>}
         {b.whatsapp && <li><a href={waLink(b.whatsapp, site.whatsappMessage)} class="inline-flex min-h-11 items-center hover:underline md:min-h-8">WhatsApp</a></li>}
         {b.email && <li><a href={`mailto:${b.email}`} class="inline-flex min-h-11 items-center hover:underline md:min-h-8">{b.email}</a></li>}

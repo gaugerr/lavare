@@ -16,7 +16,7 @@ const wa = waLink(b.whatsapp, site.whatsappMessage);
     <dl class="space-y-5">
       {(line1 || line2) && (
         <div><dt class="text-sm font-semibold text-brand">Endereço</dt>
-          <dd>{line1}{line1 && line2 && <br />}{line2}{b.mapsUrl && <><br /><a href={b.mapsUrl} class="underline underline-offset-4" rel="noopener">Ver no mapa</a></>}</dd></div>
+          <dd>{line1}{line1 && line2 && <br />}{line2}{b.mapsUrl && <><br /><a href={b.mapsUrl} class="inline-flex min-h-11 items-center underline underline-offset-4" rel="noopener">Ver no mapa</a></>}</dd></div>
       )}
       {b.hours.length > 0 && (
         <div><dt class="text-sm font-semibold text-brand">Horários</dt>
