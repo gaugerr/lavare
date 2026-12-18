@@ -1,0 +1,20 @@
+---
+import { site } from '../config/site';
+import Section from './Section.astro';
+const items = site.faq;
+---
+{items.length > 0 && (
+  <Section id="duvidas" tone="alt" title="Perguntas frequentes" narrow>
+    <div class="border-t border-ink">
+      {items.map((f) => (
+        <details class="group border-b border-line">
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold">
+            {f.question}
+            <span aria-hidden="true" class="text-2xl text-brand transition-transform duration-300 group-open:rotate-45">+</span>
+          </summary>
+          <p class="pb-5 text-muted">{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </Section>
+)}

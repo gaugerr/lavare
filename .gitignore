@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.dist-build
+.dist-old
+.preview.json
+.preview.log
+.preview.lock
+.preview.json
+.preview.log

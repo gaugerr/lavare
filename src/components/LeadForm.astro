@@ -1,0 +1,106 @@
+---
+import { site } from '../config/site';
+import { digits, waLink } from '../lib/utils';
+
+const wa = digits(site.business.whatsapp);
+const interests = site.leadInterests;
+const l = site.lead;
+const fallback = waLink(site.business.whatsapp, site.whatsappMessage);
+const hours = site.business.hours.map((h) => `${h.label}: ${h.opens}–${h.closes}`).join(' · ');
+const MAX_PICKS = 3, MAX_MSG = 300, MAX_NAME = 60;
+const field = 'mt-2 block w-full rounded-box border-2 border-brand/60 bg-surface/45 px-4 py-3 text-base text-ink placeholder:text-muted/80 hover:border-brand focus:border-brand aria-[invalid=true]:border-[#6b1a10]';
+const hint = 'mt-1.5 text-sm text-muted';
+const err = 'mt-1.5 min-h-5 text-sm font-medium text-[#6b1a10]';
+---
+{wa && l.title && (
+  <section id="atendimento" class="bg-alt py-16 sm:py-24" aria-labelledby="atendimento-titulo">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <div class="lg:col-span-5" data-reveal="up">
+        {l.eyebrow && <p class="eyebrow">{l.eyebrow}</p>}
+        <h2 class="h2" id="atendimento-titulo">{l.title}</h2>
+        {l.text && <p class="mt-4 text-lg text-muted">{l.text}</p>}
+        {hours && <p class="mt-6 border-l-2 border-brand pl-4 text-sm text-muted">Horário de atendimento<br />{hours}</p>}
+      </div>
+      <form class="box border-2 border-brand p-6 sm:p-9 lg:col-span-7" data-lead-form data-wa={wa} data-max-picks={MAX_PICKS} data-reveal="up" style="--i:1" autocomplete="on" novalidate>
+        <div>
+          <label class="block font-semibold" for="lead-nome">Seu nome</label>
+          <input id="lead-nome" name="nome" type="text" required minlength="2" maxlength={MAX_NAME} autocomplete="name" placeholder="Ex.: Maria Souza" aria-describedby="lead-nome-hint lead-nome-erro" class={field} />
+          <p id="lead-nome-hint" class={hint}>Como prefere ser chamado(a). De 2 a {MAX_NAME} letras.</p>
+          <p id="lead-nome-erro" class={err} role="alert" data-err="nome"></p>
+        </div>
+        {interests.length > 0 && (
+          <fieldset class="mt-4" aria-describedby="lead-int-hint lead-int-erro">
+            <legend class="font-semibold">O que você procura?</legend>
+            <p id="lead-int-hint" class={hint}>Escolha até {MAX_PICKS} opções. <span data-count aria-live="polite">Nenhuma escolhida.</span></p>
+            <div class="mt-3 flex flex-wrap gap-2.5">
+              {interests.map((t) => (
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="interesse" value={t} class="peer sr-only" />
+                  <span class="inline-flex min-h-11 items-center rounded-full border-2 border-brand/60 px-4 text-sm font-medium transition-colors hover:border-brand peer-checked:border-brand peer-checked:bg-brand peer-checked:text-brand-ink peer-disabled:cursor-not-allowed peer-disabled:opacity-45 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2">{t}</span>
+                </label>
+              ))}
+            </div>
+            <p id="lead-int-erro" class={err} role="alert" data-err="interesse"></p>
+          </fieldset>
+        )}
+        <div class="mt-2">
+          <label class="block font-semibold" for="lead-msg">Mensagem <span class="font-normal text-muted">(opcional se escolheu uma opção)</span></label>
+          <textarea id="lead-msg" name="mensagem" maxlength={MAX_MSG} rows="4" placeholder="Ex.: Preciso lavar um edredom de casal. Qual o prazo?" aria-describedby="lead-msg-hint lead-msg-erro" class={field + ' resize-y'}></textarea>
+          <p id="lead-msg-hint" class={hint + ' flex justify-between gap-4'}><span>Sem dados pessoais sensíveis. Mínimo 10 caracteres se for a única informação.</span><span data-msg-count>0/{MAX_MSG}</span></p>
+          <p id="lead-msg-erro" class={err} role="alert" data-err="mensagem"></p>
+        </div>
+        <button type="submit" class="btn btn-wa mt-4 w-full sm:w-auto">Conversar pelo WhatsApp
+          <svg class="arrow size-4" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </button>
+        <p class="mt-4 min-h-5 text-sm font-medium" role="status" data-lead-status></p>
+        <p class="mt-2 max-w-[30rem] text-[0.8125rem] leading-relaxed text-muted">Nada é guardado neste site: seu nome e suas escolhas só abrem a conversa no WhatsApp, e a mensagem é enviada por você.</p>
+        <noscript><p class="mt-3 text-sm">Com o JavaScript desligado, <a href={fallback} class="underline">fale pelo WhatsApp</a>.</p></noscript>
+      </form>
+    </div>
+  </section>
+)}
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-lead-form]');
+  if (form) {
+    const max = Number(form.dataset.maxPicks) || 3;
+    const el = (n: string) => form.elements.namedItem(n) as HTMLInputElement & HTMLTextAreaElement;
+    const nome = el('nome'), msg = el('mensagem');
+    const picks = () => [...form.querySelectorAll<HTMLInputElement>('input[name="interesse"]')];
+    const err = (k: string) => form.querySelector<HTMLElement>(`[data-err="${k}"]`)!;
+    const status = form.querySelector<HTMLElement>('[data-lead-status]')!;
+    const count = form.querySelector<HTMLElement>('[data-count]');
+    const msgCount = form.querySelector<HTMLElement>('[data-msg-count]')!;
+    const clean = (s: string) => s.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const NAME = /^\p{L}[\p{L}\s'.-]{1,59}$/u;
+    const mark = (i: HTMLElement | null, bad: boolean) => { if (i) bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); };
+
+    const refresh = () => {
+      const on = picks().filter((p) => p.checked).length;
+      picks().forEach((p) => { p.disabled = !p.checked && on >= max; });
+      if (count) count.textContent = on ? `${on} de ${max} escolhida${on > 1 ? 's' : ''}.` : 'Nenhuma escolhida.';
+      if (on) err('interesse').textContent = '';
+    };
+    form.addEventListener('change', refresh);
+    msg.addEventListener('input', () => { msgCount.textContent = `${msg.value.length}/${msg.maxLength}`; err('mensagem').textContent = ''; mark(msg, false); });
+    nome.addEventListener('input', () => { err('nome').textContent = ''; mark(nome, false); });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const n = clean(nome.value), m = clean(msg.value), chosen = picks().filter((p) => p.checked).map((p) => p.value);
+      let first: HTMLElement | null = null;
+      const fail = (k: string, text: string, field: HTMLElement | null) => { err(k).textContent = text; mark(field, true); first ??= field; };
+      if (!n) fail('nome', 'Informe seu nome para continuarmos.', nome);
+      else if (!NAME.test(n)) fail('nome', 'Use de 2 a 60 letras, sem números ou símbolos.', nome);
+      if (picks().length && !chosen.length && m.length < 10) fail('interesse', 'Escolha uma opção ou escreva uma mensagem com pelo menos 10 caracteres.', picks()[0]);
+      else if (m && m.length < 10 && !chosen.length) fail('mensagem', 'Escreva pelo menos 10 caracteres.', msg);
+      if (first) { (first as HTMLElement).focus(); status.textContent = ''; return; }
+      const parts = [chosen.join(', '), m].filter(Boolean);
+      const text = `Olá! Meu nome é ${n}.\n` + (parts.length ? `Gostaria de saber mais sobre:\n${parts.join('\n')}` : 'Gostaria de saber mais sobre os serviços.');
+      const url = `https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`;
+      status.textContent = 'Abrindo o WhatsApp. Revise a mensagem e envie por lá: nada é enviado até você confirmar.';
+      const w = window.open(url, '_blank');
+      if (w) w.opener = null; else location.href = url;
+    });
+    refresh();
+  }
+</script>

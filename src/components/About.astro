@@ -1,0 +1,75 @@
+---
+import { site } from '../config/site';
+import FotoPendente from './FotoPendente.astro';
+import Media from './Media.astro';
+import Section from './Section.astro';
+
+const a = site.about;
+const v = site.layout.about;
+const [lead, ...more] = a.text;
+const stats = a.stats ?? [];
+---
+{a.title && v === 'story' && (
+  <Section id="sobre" tone={a.tone ?? 'base'}>
+    <div class="grid items-center gap-14 lg:grid-cols-12">
+      {a.image && (
+        <div class="relative mb-10 lg:col-span-6 lg:mb-0">
+          <Media image={a.image} ratio="4/5" sizes="(min-width:1024px) 45vw, 100vw" parallax />
+          {a.image2 && (
+            <div class="absolute -bottom-10 -right-2 w-1/2 border-8 border-surface sm:-right-8" data-reveal="scale" style="--i:2">
+              <Media image={a.image2} ratio="1/1" sizes="25vw" zoom />
+            </div>
+          )}
+        </div>
+      )}
+      {!a.image && site.photoSlots && <div class="mb-10 lg:col-span-5 lg:mb-0"><FotoPendente label="ambiente da empresa" /></div>}
+      <div class:list={[a.image ? 'lg:col-span-6' : site.photoSlots ? 'lg:col-span-7' : 'lg:col-span-9']}>
+        {a.eyebrow && <p class="eyebrow">{a.eyebrow}</p>}
+        <h2 class="h2" data-reveal="up">{a.title}</h2>
+        <div class="mt-6 space-y-4 text-lg text-muted" data-reveal="up" style="--i:1">{a.text.map((p) => <p>{p}</p>)}</div>
+        {stats.length > 0 && (
+          <dl class="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-3">
+            {stats.map((s, i) => <div data-reveal="up" style={`--i:${i + 2}`}><dd class="font-display text-4xl text-brand sm:text-5xl">{s.value}</dd><dt class="mt-1 text-sm text-muted">{s.label}</dt></div>)}
+          </dl>
+        )}
+      </div>
+    </div>
+  </Section>
+)}
+
+{a.title && v === 'banner' && (
+  <section id="sobre" class="relative pb-20 sm:pb-28">
+    {a.image && <Media image={a.image} ratio="auto" sizes="100vw" parallax class="h-[26rem] w-full !rounded-none sm:h-[34rem]" />}
+    <div class="wrap relative -mt-36 sm:-mt-52">
+      <div class="ml-auto max-w-2xl bg-surface p-8 shadow-2xl box sm:p-12" data-reveal="up">
+        {a.eyebrow && <p class="eyebrow">{a.eyebrow}</p>}
+        <h2 class="h2">{a.title}</h2>
+        <div class="mt-5 space-y-4 text-lg text-muted">{a.text.map((p) => <p>{p}</p>)}</div>
+        {stats.length > 0 && (
+          <dl class="mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-3">
+            {stats.map((s) => <div><dd class="font-display text-4xl text-brand">{s.value}</dd><dt class="mt-1 text-sm text-muted">{s.label}</dt></div>)}
+          </dl>
+        )}
+      </div>
+    </div>
+  </section>
+)}
+
+{a.title && v === 'editorial' && (
+  <Section id="sobre" tone="alt">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        {a.eyebrow && <p class="eyebrow">{a.eyebrow}</p>}
+        <h2 class="font-display text-[clamp(2.25rem,6vw,5rem)] leading-[1.02] text-balance" data-reveal="up">{a.title}</h2>
+        {lead && <p class="mt-8 max-w-2xl text-xl leading-relaxed first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-brand" data-reveal="up" style="--i:1">{lead}</p>}
+        {more.length > 0 && <div class="mt-4 max-w-2xl space-y-4 text-lg text-muted">{more.map((p) => <p>{p}</p>)}</div>}
+      </div>
+      {a.image && <div class="lg:col-span-4 lg:mt-24"><Media image={a.image} ratio="3/4" sizes="(min-width:1024px) 30vw, 100vw" parallax /></div>}
+    </div>
+    {stats.length > 0 && (
+      <dl class="mt-14 grid grid-cols-2 gap-6 border-t-2 border-ink pt-8 sm:grid-cols-4">
+        {stats.map((s, i) => <div data-reveal="up" style={`--i:${i}`}><dd class="font-display text-5xl text-brand sm:text-6xl">{s.value}</dd><dt class="mt-1 text-sm text-muted">{s.label}</dt></div>)}
+      </dl>
+    )}
+  </Section>
+)}

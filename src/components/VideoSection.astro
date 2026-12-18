@@ -1,0 +1,35 @@
+---
+import { getImage } from 'astro:assets';
+import { site } from '../config/site';
+import { todo } from '../lib/utils';
+
+/** Apresentação audiovisual (estilo "O espaço"): player nativo, poster, sem autoplay, preload="none". */
+const v = site.video; const s = v.source;
+const portrait = !!s && s.height > s.width;
+const type = (p: string) => (p.endsWith('.webm') ? 'video/webm' : 'video/mp4');
+const posterUrl = s ? (typeof s.poster.src === 'string' ? s.poster.src : (await getImage({ src: s.poster.src, width: portrait ? 720 : 1280, format: 'webp', quality: 72 })).src) : '';
+const ar = s ? `${s.width} / ${s.height}` : '16 / 9';
+---
+{s && v.title && (
+  <section id="video" aria-labelledby="video-titulo" class="bg-surface py-16 text-ink sm:py-24">
+    <div class:list={['wrap grid items-center gap-10', portrait ? 'lg:grid-cols-[1fr_auto] lg:gap-20' : 'justify-items-center']}>
+      <div class:list={['max-w-xl', !portrait && 'w-full max-w-5xl']} data-reveal="up">
+        {v.eyebrow && <p class="eyebrow">{v.eyebrow}</p>}
+        <h2 class="h2" id="video-titulo">{v.title}</h2>
+        {v.text && <p class="mt-4 text-lg text-muted">{v.text}</p>}
+      </div>
+      <figure class:list={['vplayer m-0', portrait && 'justify-self-center lg:justify-self-end']} style={`aspect-ratio:${ar};--ar:${(s.width / s.height).toFixed(4)};--maxw:${portrait ? '22.5rem' : '64rem'}`} data-reveal="up">
+        <video class="vplayer-video size-full" controls playsinline preload="none" poster={posterUrl} width={s.width} height={s.height} aria-label={todo(s.label, 'descrição do vídeo')} data-player>
+          {s.mobile?.src && <source src={s.mobile.src} type={type(s.mobile.src)} media="(max-width: 767px)" />}
+          {s.mobile?.webm && <source src={s.mobile.webm} type="video/webm" media="(max-width: 767px)" />}
+          <source src={s.src} type={type(s.src)} />
+          {s.webm && <source src={s.webm} type="video/webm" />}
+          {s.captions && <track kind="captions" src={s.captions} srclang="pt-BR" label="Português" />}
+          <p class="p-4 text-sm">Seu navegador não reproduz este vídeo. <a href={s.src} class="underline">Baixar o vídeo</a>.</p>
+        </video>
+        <p class="vplayer-msg" data-player-msg hidden>Não foi possível reproduzir o vídeo aqui. <a href={s.src} class="underline">Baixar o vídeo</a>.</p>
+      </figure>
+    </div>
+  </section>
+)}
+<script>import '../scripts/video';</script>

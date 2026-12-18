@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { site } from '../config/site';
+import { todo } from '../lib/utils';
+
+const blocks = site.privacyPolicy.length ? site.privacyPolicy : [todo('', 'privacyPolicy (texto da política de privacidade)')];
+const d = site.privacyUpdated;
+const date = /^\d{4}-\d{2}-\d{2}$/.test(d)
+  ? new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
+  : d;
+---
+<Layout path="/privacidade" title={`Privacidade de dados | ${todo(site.business.name, 'business.name')}`} jsonLd={false}>
+  <Header />
+  <main id="conteudo" tabindex="-1">
+    <section class:list={['bg-alt pb-14 sm:pb-20', site.layout.header === 'pill' ? 'pt-28' : 'pt-14 sm:pt-20']}>
+      <div class="wrap max-w-3xl">
+        <p class="eyebrow" data-intro style="--i:0">Legal</p>
+        <h1 class="font-display text-4xl leading-tight text-balance sm:text-6xl" data-intro style="--i:1">Privacidade de dados</h1>
+        {date && <p class="mt-5 text-sm text-muted" data-intro style="--i:2">Última atualização: <time datetime={d}>{date}</time></p>}
+      </div>
+    </section>
+    <article class="wrap max-w-3xl space-y-5 py-14 text-lg leading-relaxed sm:py-20">
+      {blocks.map((p) => p.startsWith('## ')
+        ? <h2 class="mt-12 font-display text-2xl leading-snug first:mt-0 sm:text-3xl">{p.slice(3)}</h2>
+        : <p>{p}</p>)}
+    </article>
+  </main>
+  <Footer />
+  <WhatsAppFloat />
+  <MobileBar />
+</Layout>

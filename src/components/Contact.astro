@@ -1,0 +1,40 @@
+---
+import { site } from '../config/site';
+import { waLink } from '../lib/utils';
+import Button from './Button.astro';
+import Section from './Section.astro';
+
+const b = site.business;
+const a = b.address;
+const line1 = [a.street, a.district].filter(Boolean).join(' – ');
+const line2 = [[a.city, a.state].filter(Boolean).join('/'), a.zip].filter(Boolean).join(' · ');
+const wa = waLink(b.whatsapp, site.whatsappMessage);
+---
+<Section id="contato" title="Contato">
+<div class="grid gap-10 md:grid-cols-2">
+  <div>
+    <dl class="space-y-5">
+      {(line1 || line2) && (
+        <div><dt class="text-sm font-semibold text-brand">Endereço</dt>
+          <dd>{line1}{line1 && line2 && <br />}{line2}{b.mapsUrl && <><br /><a href={b.mapsUrl} class="underline underline-offset-4" rel="noopener">Ver no mapa</a></>}</dd></div>
+      )}
+      {b.hours.length > 0 && (
+        <div><dt class="text-sm font-semibold text-brand">Horários</dt>
+          <dd>{b.hours.map((h) => <div>{h.label}: {h.opens}–{h.closes}</div>)}</dd></div>
+      )}
+      {b.phone && (
+        <div><dt class="text-sm font-semibold text-brand">Telefone</dt>
+          <dd><a href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} class="underline underline-offset-4">{b.phone}</a></dd></div>
+      )}
+      {b.email && (
+        <div><dt class="text-sm font-semibold text-brand">E-mail</dt>
+          <dd><a href={`mailto:${b.email}`} class="underline underline-offset-4">{b.email}</a></dd></div>
+      )}
+    </dl>
+  </div>
+  <div class="self-start border-2 border-ink p-6 sm:p-8" data-reveal="up">
+    <p class="font-display text-2xl leading-snug">Fale agora pelo WhatsApp.</p>
+    <Button href={wa} variant="wa" arrow class="mt-6 w-full">Chamar no WhatsApp</Button>
+  </div>
+</div>
+</Section>

@@ -1,0 +1,124 @@
+{
+  "_aviso": "Escreva textos comerciais SEM acrescentar fatos além da ficha (preços, números, prêmios, anos, depoimentos). \"TODO:\" = pendente e bloqueia o check.",
+  "_fatosDisponiveis": {
+    "nome": "Lavanderia Lavare",
+    "categoria": "Lavanderia",
+    "cidade": "Erechim",
+    "descricoes": [
+      "💧Lavanderia Profissional com 20 anos de experiência 🪻Perfumaria para casa 📍Erechim/RS 📞 (54) 3522.4470 📱 (54) 99245.3185 - WhatsApp"
+    ],
+    "historia": [
+      "Presente no mercado desde 2006"
+    ]
+  },
+  "hero": {
+    "eyebrow": "Lavanderia e perfumaria em Erechim",
+    "headline": "Há cuidados que se *sentem.*",
+    "subheadline": "Da delicadeza de uma roupa bem cuidada ao perfume que transforma sua casa. Há quase duas décadas, a Lavare faz parte desses pequenos momentos.",
+    "ctaLabel": "Chamar no WhatsApp"
+  },
+  "about": {
+    "eyebrow": "Desde 2006",
+    "title": "O cuidado tem aroma",
+    "text": [
+      "A Lavare é lavanderia e perfumaria em Erechim, no Rio Grande do Sul, presente no mercado desde 2006.",
+      "TODO: história da Lavare contada pelos donos (origem, valores, rosto da marca)."
+    ],
+    "stats": []
+  },
+  "services": [
+    {
+      "title": "Lavagem de roupas do dia a dia",
+      "description": "Cuidado com as peças do cotidiano.",
+      "kind": "lavanderia"
+    },
+    {
+      "title": "Peças delicadas",
+      "description": "Atenção extra a tecidos sensíveis.",
+      "kind": "lavanderia"
+    },
+    {
+      "title": "Edredons e cobertores",
+      "description": "Para a cama ficar macia e perfumada.",
+      "kind": "lavanderia"
+    },
+    {
+      "title": "Passadoria",
+      "description": "Peças prontas para vestir.",
+      "kind": "lavanderia"
+    },
+    {
+      "title": "Aromatizadores de ambiente",
+      "description": "Perfumaria para casa.",
+      "kind": "perfumaria"
+    },
+    {
+      "title": "Home sprays e difusores",
+      "description": "Fragrâncias para os ambientes.",
+      "kind": "perfumaria"
+    }
+  ],
+  "video": null,
+  "benefits": [],
+  "testimonials": [],
+  "faq": [],
+  "cta": {
+    "title": "*Fale* com a Lavare",
+    "text": "Chame no WhatsApp e conte o que você precisa.",
+    "label": "Chamar no WhatsApp"
+  },
+  "seo": {
+    "title": "Lavanderia e perfumaria em Erechim | Lavare",
+    "description": "Lavanderia e perfumaria para casa em Erechim/RS. Desde 2006 cuidando de roupas e ambientes. Fale com a Lavare pelo WhatsApp."
+  },
+  "whatsappMessage": "Olá! Vim pelo site da Lavare e gostaria de saber mais sobre os serviços.",
+  "extras": {
+    "photoSlots": true,
+    "universes": {
+      "eyebrow": "",
+      "title": "Roupas bem cuidadas, *casas com aroma*",
+      "items": [
+        {
+          "kind": "lavanderia",
+          "title": "Lavanderia",
+          "text": "Cuidado com roupas e tecidos."
+        },
+        {
+          "kind": "perfumaria",
+          "title": "Perfumaria",
+          "text": "Fragrâncias para a casa."
+        }
+      ]
+    },
+    "team": {
+      "eyebrow": "",
+      "title": "Quem cuida da Lavare",
+      "people": [
+        {
+          "role": "Atendimento",
+          "name": "",
+          "text": ""
+        },
+        {
+          "role": "Donos da Lavare",
+          "name": "",
+          "text": ""
+        }
+      ]
+    },
+    "lead": {
+      "eyebrow": "",
+      "title": "Conte o que você precisa",
+      "text": "Escolha o que procura e abrimos uma conversa no WhatsApp da Lavare, com a mensagem pronta para você revisar e enviar."
+    },
+    "layout": {
+      "header": "pill"
+    },
+    "about": {
+      "tone": "alt"
+    },
+    "cta": {
+      "variant": "bar"
+    }
+  }
+}

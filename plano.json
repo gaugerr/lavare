@@ -1,0 +1,97 @@
+{
+  "versao": 1,
+  "slug": "lavanderia-e-perfumaria-lavare",
+  "geradoEm": "2026-12-17T18:49:40.135Z",
+  "briefingAprovadoEm": "2026-12-17T18:49:18.778Z",
+  "segmento": "Lavanderia e perfumaria",
+  "objetivo": "Contato pelo WhatsApp",
+  "schemaType": "DryCleaningOrLaundry",
+  "identidade": "lavare",
+  "layout": {
+    "hero": "editorial",
+    "services": "editorial",
+    "benefits": "bold",
+    "testimonials": "cards",
+    "gallery": "strip",
+    "about": "story"
+  },
+  "cta": {
+    "variant": "solid"
+  },
+  "secoes": [
+    "hero",
+    "universes",
+    "about",
+    "team",
+    "lead",
+    "cta",
+    "contact"
+  ],
+  "imagens": {
+    "heroExtras": [
+      "pexels-932577.jpg",
+      "pexels-4984537.jpg"
+    ],
+    "servicos": {
+      "Lavagem de roupas do dia a dia": "pexels-7691101.jpg",
+      "Aromatizadores de ambiente": "pexels-5969414.jpg"
+    },
+    "galeria": [],
+    "logo": "logo-redondo.png",
+    "hero": "pexels-17350298.jpg",
+    "sobre": "pexels-6461392.jpg"
+  },
+  "videos": {
+    "avisos": []
+  },
+  "direcao": {
+    "tom": "claro",
+    "corMarca": "#49316f",
+    "estilo": [
+      "editorial de perfumaria fina",
+      "fotografia sensorial",
+      "botânico (lavanda)",
+      "texturas de tecidos",
+      "minimalista contemporâneo"
+    ],
+    "elementos": [
+      "Cormorant Garamond nos títulos",
+      "DM Sans ou Manrope no texto",
+      "paleta lavanda #B9A0D5, lilás #EAE1F0, creme #F8F5EF, grafite #29252E",
+      "fundo claro, roxo como contraste",
+      "hero editorial: Há cuidados que se sentem",
+      "duas frentes: lavanderia e perfumaria"
+    ],
+    "sensacao": "O cuidado tem aroma: sofisticada, acolhedora, elegante e comercial",
+    "observacoes": "Preservar logo serifado e identidade original. Evitar visual genérico de lavanderia, bolhas, excesso de ícones, gradientes, cards repetitivos. Fotografia real é protagonista. Não inventar serviços, preços, certificações, depoimentos nem coleta/entrega. Hero deve ser prototipado e aprovado antes da implementação completa. Ignorar o site lavare.ind.br.",
+    "atualizadoEm": "2026-12-17T18:22:14.217Z"
+  },
+  "focais": {
+    "pexels-17350298.jpg": "65% 40%"
+  },
+  "alts": {
+    "pexels-17350298.jpg": "Buquê de lavanda sobre papel kraft, ao lado de uma revista",
+    "pexels-932577.jpg": "Frasco de vidro com rolha e flores secas de lavanda sobre superfície cinza",
+    "pexels-4984537.jpg": "Flores de lavanda em close, sobre superfície clara",
+    "pexels-7691101.jpg": "Toalhas brancas dobradas e empilhadas",
+    "pexels-5969414.jpg": "Difusor de ambiente com varetas de madeira em frasco de vidro",
+    "pexels-6461392.jpg": "Roupas de linho dobradas sobre uma mesa, com espigas secas ao fundo"
+  },
+  "justificativas": {
+    "cor": "Cor da marca pedida pelo usuário (#49316f).",
+    "identidade": "Preset próprio lavare: creme, lilás e lavanda de base, roxo #49316F de contraste, Cormorant Garamond + DM Sans, molduras em arco.",
+    "hero": "editorial: composição de revista, serifada grande, fundo claro. Sem foto: moldura reservada. Protótipo do hero separado, para aprovação.",
+    "services": "universes: duas frentes (lavanderia e perfumaria) em lista editorial, sem cards repetidos.",
+    "about": "story: história desde 2006 com moldura reservada para foto do casal dono.",
+    "lacunas": "Molduras de foto reservadas (photoSlots) e serviços DEMO: ver .temp/lavare-demo.md. Nada disso pode ser publicado.",
+    "fotos": "Fotos de banco (Pexels) só para a demo; trocar pelas reais do cliente. Pessoas (atendente, donos) seguem como moldura, sem foto de banco."
+  },
+  "avisos": [
+    "Nenhuma foto utilizável (≥ 800×600): hero e seções visuais ficam sem imagem. Solicitar fotos reais."
+  ],
+  "template": "astro-base",
+  "aprovacao": {
+    "em": "2026-12-17T23:41:21.033Z",
+    "hash": "6922ffd16b10928e"
+  }
+}

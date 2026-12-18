@@ -1,0 +1,25 @@
+---
+import { site } from '../config/site';
+import { todo } from '../lib/utils';
+import FotoPendente from './FotoPendente.astro';
+import Media from './Media.astro';
+import Section from './Section.astro';
+
+const t = site.team;
+---
+{t.people.length > 0 && (
+  <Section id="equipe" tone="base" eyebrow={t.eyebrow} title={t.title} heading="center">
+    <ul class="mx-auto grid max-w-4xl gap-12 sm:grid-cols-2 sm:gap-10">
+      {t.people.map((p, i) => (
+        <li data-reveal="up" style={`--i:${i}`}>
+          {p.image
+            ? <Media image={p.image} ratio="4/5" sizes="(min-width:640px) 40vw, 100vw" zoom />
+            : site.photoSlots && <FotoPendente label={p.role} />}
+          <p class="mt-6 text-sm font-semibold text-brand">{p.role}</p>
+          <h3 class="font-display text-3xl font-medium">{todo(p.name, `nome (${p.role})`)}</h3>
+          {p.text && <p class="mt-2 text-muted">{p.text}</p>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}

@@ -1,0 +1,61 @@
+---
+import { site } from '../config/site';
+import { parts, waLink } from '../lib/utils';
+import Button from './Button.astro';
+import Media from './Media.astro';
+
+const { which = 'cta' } = Astro.props as { which?: 'cta' | 'cta2' };
+const c = site[which];
+const wa = waLink(site.business.whatsapp, site.whatsappMessage);
+const label = c.label ?? 'Chamar no WhatsApp';
+---
+{c.title && c.variant === 'bar' && (
+  <section class="bg-surface py-14 sm:py-20" data-cta-band>
+    <div class="wrap">
+      <div class="grad flex flex-col gap-8 rounded-[2rem] px-7 py-10 sm:px-12 sm:py-14 md:flex-row md:items-center md:justify-between" data-reveal="up">
+        <div>
+          <h2 class="font-display text-4xl leading-[1.02] text-balance sm:text-6xl">{parts(c.title).map((p, i) => (i % 2 ? <em class="script">{p}</em> : p))}</h2>
+          {c.text && <p class="mt-4 max-w-xl text-lg text-white/90">{c.text}</p>}
+        </div>
+        <div class="shrink-0"><Button href={wa} variant="wa" arrow class="w-full ring-2 ring-white md:w-auto md:whitespace-nowrap">{label}</Button></div>
+      </div>
+    </div>
+  </section>
+)}
+
+{c.title && c.variant === 'solid' && (
+  <section class="bg-brand py-14 text-brand-ink sm:py-20" data-cta-band>
+    <div class="wrap flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <div data-reveal="up">
+        <h2 class="font-display text-4xl leading-[1.02] text-balance sm:text-6xl">{c.title}</h2>
+        {c.text && <p class="mt-4 max-w-xl text-lg">{c.text}</p>}
+      </div>
+      <div class="shrink-0" data-reveal="up" style="--i:1"><Button href={wa} variant="wa" arrow class="w-full md:w-auto md:whitespace-nowrap">{label}</Button></div>
+    </div>
+  </section>
+)}
+
+{c.title && c.variant === 'photo' && (
+  <section class="relative isolate overflow-hidden bg-dark py-20 text-center text-white sm:py-32" data-cta-band>
+    {c.image && <Media image={c.image} ratio="auto" sizes="100vw" parallax class="absolute inset-0 -z-20 !rounded-none" />}
+    <div class="absolute inset-0 -z-10 bg-black/60" aria-hidden="true"></div>
+    <div class="wrap max-w-3xl" data-reveal="up">
+      <h2 class="font-display text-4xl leading-[1.02] text-balance sm:text-6xl">{c.title}</h2>
+      {c.text && <p class="mx-auto mt-4 max-w-xl text-lg text-white/85">{c.text}</p>}
+      <Button href={wa} variant="wa" arrow class="mt-8">{label}</Button>
+    </div>
+  </section>
+)}
+
+{c.title && c.variant === 'split' && (
+  <section class="relative overflow-hidden bg-dark py-16 text-dark-ink sm:py-24" data-cta-band>
+    <span class="pointer-events-none absolute -right-10 top-1/2 -translate-y-1/2 select-none font-display text-[14rem] leading-none text-brand opacity-[0.07] sm:text-[22rem]" aria-hidden="true">→</span>
+    <div class="wrap relative grid gap-8 md:grid-cols-12 md:items-end">
+      <h2 class="font-display text-4xl leading-[1.02] text-balance sm:text-6xl md:col-span-8" data-reveal="up">{c.title}</h2>
+      <div class="md:col-span-4" data-reveal="up" style="--i:1">
+        {c.text && <p class="mb-6 text-lg opacity-80">{c.text}</p>}
+        <Button href={wa} variant="wa" arrow class="w-full md:w-auto">{label}</Button>
+      </div>
+    </div>
+  </section>
+)}

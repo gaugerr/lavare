@@ -1,0 +1,54 @@
+---
+import { site } from '../config/site';
+import { digits } from '../lib/utils';
+
+const b = site.business;
+const a = b.address;
+const base = site.url;
+const clean = (o: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v != null && !(Array.isArray(v) && !v.length)));
+
+const graph: Record<string, unknown>[] = [];
+if (b.name && a.city) {
+  graph.push(clean({
+    '@context': 'https://schema.org',
+    '@type': b.schemaType,
+    name: b.name,
+    legalName: b.legalName,
+    description: b.description || site.seo.description,
+    url: base,
+    telephone: b.phone || (b.whatsapp && `+${digits(b.whatsapp)}`),
+    email: b.email,
+    image: site.seo.ogImage && (site.seo.ogImage.startsWith('http') ? site.seo.ogImage : base + site.seo.ogImage),
+    hasMap: b.mapsUrl,
+    address: clean({
+      '@type': 'PostalAddress',
+      streetAddress: a.street,
+      addressLocality: a.city,
+      addressRegion: a.state,
+      postalCode: a.zip,
+      addressCountry: 'BR',
+    }),
+    geo: b.geo && { '@type': 'GeoCoordinates', latitude: b.geo.lat, longitude: b.geo.lng },
+    openingHoursSpecification: b.hours.map((h) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: h.days,
+      opens: h.opens,
+      closes: h.closes,
+    })),
+    sameAs: [b.social.instagram, b.social.facebook].filter(Boolean),
+  }));
+}
+if (site.faq.length && site.sections.includes('faq')) {
+  graph.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: site.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
+---
+{graph.map((g) => <script type="application/ld+json" set:html={JSON.stringify(g).replace(/</g, '\\u003c')} />)}

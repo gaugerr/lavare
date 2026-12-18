@@ -1,0 +1,33 @@
+---
+import { parts } from '../lib/utils';
+
+interface Props {
+  id?: string;
+  tone?: 'base' | 'alt' | 'dark' | 'brand';
+  title?: string;
+  eyebrow?: string;
+  lede?: string;
+  heading?: 'left' | 'center';
+  narrow?: boolean;
+  class?: string;
+}
+const { id, tone = 'base', title, eyebrow, lede, heading = 'left', narrow = false, class: cls } = Astro.props;
+const tones = {
+  base: 'bg-surface text-ink',
+  alt: 'bg-alt text-ink',
+  dark: 'bg-dark text-dark-ink',
+  brand: 'bg-brand text-brand-ink [--eyebrow:currentColor]',
+};
+---
+<section id={id} aria-labelledby={id && title ? `${id}-titulo` : undefined} class:list={['py-16 sm:py-24', tones[tone], cls]}>
+  <div class:list={['wrap', narrow && 'max-w-3xl']}>
+    {title && (
+      <header class:list={['mb-10 sm:mb-14', heading === 'center' && 'text-center']} data-reveal="up">
+        {eyebrow && <p class:list={['eyebrow', heading === 'center' && 'justify-center']}>{eyebrow}</p>}
+        <h2 class="h2" id={id ? `${id}-titulo` : undefined}>{parts(title).map((p, i) => (i % 2 ? <em class="script">{p}</em> : p))}</h2>
+        {lede && <p class:list={['mt-4 max-w-2xl', tone !== 'brand' && 'opacity-80', heading === 'center' && 'mx-auto']}>{lede}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>

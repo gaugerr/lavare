@@ -1,0 +1,15 @@
+---
+import { facts } from '../lib/facts';
+interface Props { light?: boolean; cols?: 1 | 3; class?: string }
+const { light = false, cols = 3, class: cls } = Astro.props;
+---
+{facts.length > 0 && (
+  <dl class:list={['grid gap-4', cols === 3 && 'sm:grid-cols-3', cls]}>
+    {facts.map(([k, v], i) => (
+      <div class:list={['border-t pt-3', light ? 'border-white/30' : 'border-line']} data-intro style={`--i:${5 + i}`}>
+        <dt class="text-sm font-semibold opacity-70">{k}</dt>
+        <dd class="mt-1 font-medium">{v}</dd>
+      </div>
+    ))}
+  </dl>
+)}

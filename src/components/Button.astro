@@ -1,0 +1,9 @@
+---
+interface Props { href: string; variant?: 'wa' | 'primary' | 'ghost' | 'light' | 'dark'; arrow?: boolean; class?: string }
+const { href, variant = 'primary', arrow = false, class: cls } = Astro.props;
+const v = { wa: 'btn-wa', primary: 'btn-primary', ghost: 'btn-ghost', light: 'btn-light', dark: 'btn-dark' }[variant];
+---
+<a href={href} class:list={['btn', v, cls]}>
+  <slot />
+  {arrow && <svg class="arrow size-4" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg>}
+</a>

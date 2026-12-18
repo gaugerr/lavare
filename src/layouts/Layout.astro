@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import JsonLd from '../components/JsonLd.astro';
+import { site } from '../config/site';
+import { theme } from '../lib/theme';
+import { todo } from '../lib/utils';
+
+const { path = '/', noindex = false, title: pageTitle, jsonLd = true } = Astro.props as { path?: string; noindex?: boolean; title?: string; jsonLd?: boolean };
+const { colors: c, fonts: f, radius } = theme;
+const vars = `--c-brand:${c.brand};--c-brand-ink:${c.brandInk};--c-ink:${c.ink};--c-muted:${c.muted};--c-surface:${c.surface};--c-alt:${c.alt};--c-line:${c.line};--c-dark:${c.dark};--c-dark-ink:${c.darkInk};--f-display:${f.display};--f-body:${f.body};--r:${radius}${f.script ? `;--f-script:${f.script}` : ''}${f.heavy ? `;--f-heavy:${f.heavy}` : ''}${theme.gradient ? `;--g1:${theme.gradient[0]};--g2:${theme.gradient[1]}` : ''}`;
+const faces = f.files
+  .map((x) =>
+    `@font-face{font-family:'${x.family}';src:url(${x.file}) format('woff2');font-weight:${x.weight};font-display:swap}` +
+    (x.fallback ? `@font-face{font-family:'${x.family} Fallback';src:${x.fallback.local.map((n) => `local('${n}')`).join(',')};size-adjust:${x.fallback.sizeAdjust};font-weight:${x.fallback.weight ?? x.weight}}` : ''))
+  .join('');
+
+const title = pageTitle ?? todo(site.seo.title, 'seo.title');
+const description = todo(site.seo.description, 'seo.description');
+const canonical = site.url ? site.url + path : '';
+const og = site.seo.ogImage && (site.seo.ogImage.startsWith('http') ? site.seo.ogImage : site.url + site.seo.ogImage);
+const hidden = noindex || !site.indexable;
+---
+<!doctype html>
+<html lang={site.lang} style={vars} data-motion={theme.motion} data-shape={theme.shape} data-caps={theme.caps || undefined} data-eyebrow={theme.eyebrow}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={c.surface} />
+    {hidden && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {faces && <style is:inline set:html={faces} />}
+    {f.files.filter((x) => x.preload).map((x) => <link rel="preload" as="font" type="font/woff2" href={x.file} crossorigin />)}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={todo(site.business.name, 'business.name')} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {og && <meta property="og:image" content={og} />}
+    <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
+    {jsonLd && <JsonLd />}
+    <script is:inline>
+      // `js` ativa os estados iniciais de reveal; fica de fora com prefers-reduced-motion ou motion=none.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.motion !== 'none') {
+        document.documentElement.classList.add('js');
+        // Rede de segurança: se o script de reveal não rodar, o conteúdo não pode ficar oculto.
+        setTimeout(() => { if (!window.__rv) document.documentElement.classList.remove('js'); }, 4000);
+      }
+    </script>
+  </head>
+  <body>
+    {site.motion.progress && <div class="progress" aria-hidden="true"></div>}
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-surface">Ir para o conteúdo</a>
+    <slot />
+    <script>import '../scripts/motion';</script>
+  </body>
+</html>

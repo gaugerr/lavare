@@ -1,0 +1,51 @@
+---
+import { site } from '../config/site';
+import { navLinks } from '../lib/sections';
+import { todo, waLink } from '../lib/utils';
+
+const b = site.business;
+const c = site.credit;
+const creditHref = waLink(c.whatsapp, c.message.replace('{empresa}', todo(b.name, 'business.name')));
+const a = b.address;
+const addr = [[a.street, a.district].filter(Boolean).join(' – '), [[a.city, a.state].filter(Boolean).join('/'), a.zip].filter(Boolean).join(' · ')].filter(Boolean);
+const social = [['Instagram', b.social.instagram], ['Facebook', b.social.facebook]].filter(([, u]) => u);
+const head = 'text-sm font-semibold opacity-70';
+---
+<footer class="bg-dark pb-24 pt-12 text-dark-ink">
+  <div class="wrap grid gap-10 text-sm md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="font-display text-xl">{todo(b.name, 'business.name')}</p>
+      {b.legalName && <p class="mt-1 opacity-80">{b.legalName}</p>}
+      {b.cnpj && <p class="mt-1 opacity-80">CNPJ {b.cnpj}</p>}
+      {addr.length > 0 && <p class="mt-3 opacity-80">{addr.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}
+      {b.phone && <p class="mt-1 opacity-80"><a href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} class="inline-flex min-h-11 items-center hover:underline md:min-h-8">{b.phone}</a></p>}
+      <p class="mt-3 opacity-60">© {new Date().getFullYear()}</p>
+    </div>
+    <nav aria-label="Sumário" class="md:col-span-4">
+      <p class={head}>Navegação</p>
+      <ul class="mt-4 grid gap-1">
+        {navLinks.map(([l, h]) => <li><a href={h} class="inline-flex min-h-11 items-center hover:underline md:min-h-0 md:py-1">{l}</a></li>)}
+      </ul>
+    </nav>
+    <div class="md:col-span-3">
+      {social.length > 0 && (
+        <>
+          <p class={head}>Redes</p>
+          <ul class="mb-6 mt-4 grid gap-1">
+            {social.map(([n, u]) => <li><a href={u} rel="noopener" class="inline-flex min-h-11 items-center hover:underline md:min-h-0 md:py-1">{n}</a></li>)}
+          </ul>
+        </>
+      )}
+      {site.privacyUrl && (
+        <a href={site.privacyUrl} class="inline-flex min-h-11 items-center rounded-box border border-current/30 px-4 font-medium transition-colors hover:bg-dark-ink hover:text-dark">Privacidade de dados</a>
+      )}
+    </div>
+  </div>
+  {c.enabled && (
+    <div class="wrap mt-10"><div class="border-t border-current/15 pt-5 text-xs">
+      <a href={creditHref} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 sm:min-h-8">
+        {c.label} <span class="font-semibold underline decoration-current/40 underline-offset-4">{c.name}</span>
+      </a>
+    </div></div>
+  )}
+</footer>

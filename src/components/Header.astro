@@ -1,0 +1,75 @@
+---
+import { site } from '../config/site';
+import { navLinks } from '../lib/sections';
+import { todo, waLink } from '../lib/utils';
+import Button from './Button.astro';
+
+const wa = waLink(site.business.whatsapp, site.whatsappMessage);
+const pill = site.layout.header === 'pill';
+const h0 = site.business.hours[0];
+const hoursLine = h0 ? `${h0.label} ${h0.opens}–${h0.closes}` : '';
+const logoSrc = site.logo ? (typeof site.logo.src === 'string' ? site.logo.src : site.logo.src.src) : '';
+---
+{pill && (
+  <header class="sticky top-0 z-40 h-0">
+    <div class="px-3 pt-3 sm:px-5">
+      <div class="relative mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 rounded-full bg-brand pl-1.5 pr-3 text-brand-ink shadow-lg ring-1 ring-white/25 sm:pr-2">
+        <a href="/" aria-label={site.business.name || 'Início'} class="inline-flex items-center gap-3">
+          {site.logo
+            ? <><span class="grid size-12 shrink-0 place-items-center rounded-full bg-surface"><img src={logoSrc} alt="" class="size-11 rounded-full object-contain" /></span><span class="font-display text-xl font-semibold leading-none sm:text-2xl">{todo(site.business.name, 'business.name')}</span></>
+            : <span class="pl-4 font-display text-xl font-semibold">{todo(site.business.name, 'business.name')}</span>}
+        </a>
+        <nav aria-label="Principal" class="hidden items-center gap-7 lg:flex">
+          {navLinks.map(([l, h]) => <a href={h} class="py-2 text-sm font-medium underline-offset-4 hover:underline">{l}</a>)}
+          <Button href={wa} variant="wa" class="!min-h-10 !px-4 !py-2 text-sm">WhatsApp</Button>
+        </nav>
+        <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"
+          class="flex min-h-11 min-w-11 flex-col items-center justify-center gap-[6px] lg:hidden">
+          <span class="menu-bar"></span><span class="menu-bar"></span>
+        </button>
+        <nav id="menu" aria-label="Principal (celular)" class="menu-panel !right-0 !w-full !rounded-[1.75rem] !border-white/20 !bg-brand !p-5 text-brand-ink shadow-2xl ring-1 ring-white/10 lg:hidden">
+          <ul class="divide-y divide-white/15">
+            {navLinks.map(([l, h]) => <li><a href={h} class="flex min-h-14 items-center justify-between font-display text-3xl">{l}<span aria-hidden="true" class="text-lg opacity-60">→</span></a></li>)}
+          </ul>
+          <Button href={wa} variant="wa" arrow class="mt-4 w-full">Chamar no WhatsApp</Button>
+          {site.business.phone && <a href={`tel:${site.business.phone.replace(/[^\d+]/g, '')}`} class="mt-2 flex min-h-12 items-center justify-center rounded-box border-2 border-white/60 text-base font-semibold">Ligar {site.business.phone}</a>}
+          {(site.business.address.city || hoursLine) && <p class="mt-4 text-center text-sm text-brand-ink/80">{[site.business.address.city, hoursLine].filter(Boolean).join(' · ')}</p>}
+        </nav>
+      </div>
+    </div>
+  </header>
+)}
+{!pill && (
+<header class="sticky top-0 z-40 border-b border-line bg-surface/95">
+  <div class="wrap relative flex h-16 items-center justify-between gap-4">
+    <a href="/" class="inline-flex min-h-11 items-center font-display text-xl font-bold leading-none">
+      {site.logo
+        ? <img src={typeof site.logo.src === 'string' ? site.logo.src : site.logo.src.src} width={typeof site.logo.src === 'string' ? site.logo.width : site.logo.src.width} height={typeof site.logo.src === 'string' ? site.logo.height : site.logo.src.height} alt={todo(site.logo.alt, 'alt do logotipo')} class="h-9 w-auto" />
+        : todo(site.business.name, 'business.name')}
+    </a>
+    <nav aria-label="Principal" class="hidden items-center gap-6 lg:flex">
+      {navLinks.map(([l, h]) => <a href={h} class="py-2 text-sm font-medium hover:text-brand">{l}</a>)}
+      <Button href={wa} variant="wa" class="!min-h-10 !px-4 !py-2 text-sm">WhatsApp</Button>
+    </nav>
+    <button type="button" data-menu-btn aria-expanded="false" aria-controls="menu" aria-label="Menu"
+      class="flex min-h-11 min-w-11 flex-col items-center justify-center gap-[6px] lg:hidden">
+      <span class="menu-bar"></span><span class="menu-bar"></span>
+    </button>
+    <nav id="menu" aria-label="Principal (celular)" class="menu-panel lg:hidden">
+      {navLinks.map(([l, h]) => <a href={h} class="block px-3 py-3 font-medium">{l}</a>)}
+      <Button href={wa} variant="wa" class="mt-1 w-full">WhatsApp</Button>
+    </nav>
+  </div>
+</header>
+)}
+<script>
+  // Alterna o menu; fecha ao tocar num link, fora dele ou com Esc.
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const set = (open: boolean) => btn?.setAttribute('aria-expanded', String(open));
+  btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (btn && !btn.contains(t) && (!t.closest('#menu') || t.closest('a'))) set(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn?.focus(); } });
+</script>

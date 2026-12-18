@@ -1,0 +1,19 @@
+---
+import { site } from '../config/site';
+import { parts, todo, waLink } from '../lib/utils';
+import Button from './Button.astro';
+
+interface Props { light?: boolean; xl?: boolean }
+const { light = false, xl = false } = Astro.props;
+const { hero: h, business: b } = site;
+const wa = waLink(b.whatsapp, site.whatsappMessage);
+---
+<div>
+  {h.eyebrow && <p class:list={['eyebrow', light && '[--eyebrow:currentColor]']} data-intro style="--i:0">{h.eyebrow}</p>}
+  <h1 class:list={['display', xl && 'sm:text-[clamp(3.5rem,10vw,9rem)]']} data-intro style="--i:1">{parts(todo(h.headline, 'hero.headline')).map((p, i) => (i % 2 ? <em class="script">{p}</em> : p))}</h1>
+  <p class:list={['mt-6 max-w-xl text-lg', light ? 'text-white/85' : 'text-muted']} data-intro style="--i:2">{todo(h.subheadline, 'hero.subheadline')}</p>
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-intro data-cta style="--i:3">
+    <Button href={wa} variant="wa" arrow>{h.ctaLabel}</Button>
+    {b.phone && <Button href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} variant={light ? 'light' : 'ghost'}>Ligar {b.phone}</Button>}
+  </div>
+</div>

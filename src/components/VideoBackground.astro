@@ -1,0 +1,21 @@
+---
+import type { VideoSource } from '../config/site';
+import Media from './Media.astro';
+
+/**
+ * Vídeo de fundo: a imagem (poster) é o conteúdo real e é o LCP; o <video> só recebe arquivo depois do load,
+ * se movimento/dados permitirem (src/scripts/video.ts). Conteúdo e CTA nunca dependem dele.
+ */
+interface Props { video: VideoSource; class?: string }
+const { video, class: cls } = Astro.props;
+const portrait = video.height > video.width;
+---
+<div class:list={['vbg overflow-hidden bg-dark', portrait && 'vbg--portrait', cls]} data-vbg data-state="idle" style={`--vw:${video.width};--vh:${video.height}`}>
+  <Media image={video.poster} ratio="auto" sizes={portrait ? '(min-width:1024px) 40vw, 100vw' : '(max-width:767px) 150vh, 100vw'} /* paisagem em tela vertical: o recorte "cover" amplia a imagem, então pede-se mais largura */ priority class="size-full !rounded-none" />
+  <video class="vbg-video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" width={video.width} height={video.height}
+    data-bg-video data-src={video.src} data-webm={video.webm} data-msrc={video.mobile?.src} data-mwebm={video.mobile?.webm}></video>
+</div>
+<button type="button" class="vbg-toggle" data-vbg-toggle aria-pressed="false" aria-label="Pausar vídeo de fundo" hidden>
+  <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><g data-icon-pause><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></g><path data-icon-play hidden d="M8 5.5v13a1 1 0 0 0 1.5.86l10-6.5a1 1 0 0 0 0-1.72l-10-6.5A1 1 0 0 0 8 5.5Z" /></svg>
+</button>
+<script>import '../scripts/video';</script>

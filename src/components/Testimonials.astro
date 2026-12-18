@@ -1,0 +1,75 @@
+---
+import { site } from '../config/site';
+import Media from './Media.astro';
+import Section from './Section.astro';
+import Stars from './Stars.astro';
+
+const items = site.testimonials;
+const v = site.layout.testimonials;
+const [first, ...rest] = items;
+const card = ['bg-alt', 'bg-brand text-brand-ink', 'bg-dark text-dark-ink'];
+---
+{items.length > 0 && v === 'featured' && (
+  <Section id="depoimentos" tone="alt" title="Depoimentos">
+    <div class="grid gap-8 lg:grid-cols-12">
+      <figure class:list={['relative overflow-hidden bg-dark p-8 text-dark-ink box sm:p-12', rest.length ? 'lg:col-span-7' : 'lg:col-span-12']} data-reveal="up">
+        <span class="pointer-events-none absolute -top-6 left-6 select-none font-display text-[10rem] leading-none text-brand" aria-hidden="true">“</span>
+        <blockquote class="relative pt-8 font-display text-2xl normal-case leading-snug sm:text-4xl">{first.quote}</blockquote>
+        <figcaption class="mt-8 flex items-center gap-4">
+          {first.image && <Media image={first.image} ratio="1/1" sizes="56px" class="size-14 shrink-0 !rounded-full" />}
+          <div>
+            <strong>{first.author}</strong>{first.detail && <span class="opacity-70"> · {first.detail}</span>}
+            <div class="mt-1 flex items-center gap-2 text-sm opacity-90"><Stars rating={first.rating} />{first.source && <span>{first.source}</span>}</div>
+          </div>
+        </figcaption>
+      </figure>
+      {rest.length > 0 && (
+        <div class="grid content-start gap-8 lg:col-span-5">
+          {rest.map((t, i) => (
+            <figure class="border-l-4 border-brand pl-6" data-reveal="up" style={`--i:${i + 1}`}>
+              <blockquote class="font-display text-xl normal-case leading-snug sm:text-2xl">“{t.quote}”</blockquote>
+              <figcaption class="mt-3 flex flex-wrap items-center gap-x-3 text-sm text-muted">
+                <strong class="text-ink">{t.author}</strong>{t.detail && <span>{t.detail}</span>}<Stars rating={t.rating} />{t.source && <span>{t.source}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </Section>
+)}
+
+{items.length > 0 && v === 'cards' && (
+  <Section id="depoimentos" tone="alt" title="Depoimentos">
+    <ul role="region" aria-label="Depoimentos" tabindex="0" data-reveal="up" class="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+      {items.map((t, i) => (
+        <li class="w-[85%] shrink-0 snap-center sm:w-auto">
+          <figure class="flex h-full flex-col border border-line bg-surface p-6 box">
+            <Stars rating={t.rating} />
+            <blockquote class="mt-3 grow font-display text-xl normal-case leading-snug">“{t.quote}”</blockquote>
+            <figcaption class="mt-6 flex items-center gap-3 text-sm">
+              {t.image && <Media image={t.image} ratio="1/1" sizes="44px" class="size-11 shrink-0 !rounded-full" />}
+              <div><strong>{t.author}</strong>{t.detail && <span class="block text-muted">{t.detail}</span>}{t.source && <span class="block text-muted">{t.source}</span>}</div>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </Section>
+)}
+
+{items.length > 0 && v === 'columns' && (
+  <Section id="depoimentos" title="Depoimentos">
+    <div class="columns-1 gap-5 md:columns-2 lg:columns-3">
+      {items.map((t, i) => (
+        <div class="mb-5 break-inside-avoid" data-reveal="up" style={`--i:${i}`}>
+          <figure class:list={['p-6 box sm:p-8', card[i % 3]]}>
+            <Stars rating={t.rating} />
+            <blockquote class:list={['mt-2 font-display normal-case leading-snug', i % 3 === 0 ? 'text-2xl sm:text-3xl' : 'text-xl']}>“{t.quote}”</blockquote>
+            <figcaption class="mt-5 text-sm opacity-80"><strong>{t.author}</strong>{t.detail && ` · ${t.detail}`}{t.source && ` · ${t.source}`}</figcaption>
+          </figure>
+        </div>
+      ))}
+    </div>
+  </Section>
+)}

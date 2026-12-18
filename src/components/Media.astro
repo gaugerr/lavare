@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { MediaImage } from '../config/site';
+import { todo } from '../lib/utils';
+
+interface Props { image: MediaImage; ratio?: string; sizes?: string; priority?: boolean; parallax?: boolean; zoom?: boolean; class?: string }
+const { image, ratio = '4/3', sizes = '100vw', priority = false, parallax = false, zoom = false, class: cls } = Astro.props;
+const attrs = {
+  alt: todo(image.alt, 'alt da imagem'),
+  sizes,
+  loading: priority ? 'eager' : 'lazy',
+  fetchpriority: priority ? 'high' : undefined,
+  decoding: priority ? 'sync' : 'async',
+  class: 'size-full object-cover',
+  style: `object-position:${image.focal ?? 'center'}`,
+} as const;
+---
+<div class:list={['shape overflow-hidden', zoom && 'zoom', cls]} style={ratio === 'auto' ? undefined : `aspect-ratio:${ratio}`} data-parallax={parallax || undefined}>
+  {typeof image.src === 'string'
+    ? <img src={image.src} width={image.width} height={image.height} {...attrs} />
+    : <Image src={image.src} widths={[480, 768, 1080, 1440, 1800]} format="webp" quality={72} {...attrs} />}
+</div>
