@@ -1,13 +1,12 @@
 ---
 import { site } from '../config/site';
 import { navLinks } from '../lib/sections';
-import { todo, waLink } from '../lib/utils';
+import { telLink, todo, waLink } from '../lib/utils';
 import Button from './Button.astro';
 
 const wa = waLink(site.business.whatsapp, site.whatsappMessage);
 const minimal = site.layout.header === 'minimal';
-const h0 = site.business.hours[0];
-const hoursLine = h0 ? `${h0.label} ${h0.opens}–${h0.closes}` : '';
+const hoursLine = site.business.hours.map((h) => `${h.label}\u00a0${h.opens}–${h.closes}`).join(' · ') // espaço sem quebra: "Sáb 08:00–12:00" não se parte entre linhas;
 const logoSrc = site.logo ? (typeof site.logo.src === 'string' ? site.logo.src : site.logo.src.src) : '';
 interface Props { tone?: 'light' | 'dark' }
 const { tone = 'light' } = Astro.props;
@@ -31,7 +30,7 @@ const { tone = 'light' } = Astro.props;
           {navLinks.map(([l, h]) => <li><a href={h} class="hd-plink">{l}<span aria-hidden="true" class="hd-arrow">→</span></a></li>)}
         </ul>
         <Button href={wa} variant="primary" arrow class="mt-3 w-full !min-h-11 text-sm">WhatsApp</Button>
-        {site.business.phone && <a href={`tel:${site.business.phone.replace(/[^\d+]/g, '')}`} class="btn btn-ghost mt-2 w-full !min-h-11 text-sm">Ligar {site.business.phone}</a>}
+        {site.business.phone && <a href={telLink(site.business.phone)} class="btn btn-ghost mt-2 w-full !min-h-11 text-sm">Ligar {site.business.phone}</a>}
         {(site.business.address.city || hoursLine) && <p class="mt-3 text-center text-xs text-muted">{[site.business.address.city, hoursLine].filter(Boolean).join(' · ')}</p>}
       </nav>
     </div>

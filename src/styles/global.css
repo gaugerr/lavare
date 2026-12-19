@@ -39,7 +39,13 @@
   html[data-eyebrow='badge'] .eyebrow { @apply w-fit rounded-full px-4 py-1.5 text-xs tracking-[0.14em] before:hidden; font-family: var(--f-heavy, inherit); font-weight: 700; color: #fff !important; background: linear-gradient(100deg, var(--g1), var(--g2)); }
   h1, h2, h3 { text-wrap: balance; }
   p, li { text-wrap: pretty; }
-  .h2 { @apply font-display text-3xl leading-tight sm:text-5xl; }
+  /* Palavra em caligrafia dentro de título de seção: linha mais alta para o descendente não tocar o texto de apoio (o título do Hero é h1 e fica de fora). */
+  h2 .script { line-height: 1; }
+  .h2 { @apply font-display; font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.01em; }
+  /* Título de item de card (abaixo do H2) e frase de apoio do título. */
+  .h3c { @apply font-display font-medium leading-tight; font-size: 1.25rem; }
+  .lede { max-width: 34rem; font-size: 1.0625rem; line-height: 1.65; }
+  @media (min-width: 640px) { .h3c { font-size: 1.375rem; } .lede { font-size: 1.125rem; } }
   .display { @apply font-display tracking-tight text-balance; font-size: clamp(2.6rem, 8.5vw, 5.75rem); line-height: 0.98; }
 
   /* Botões: elevação no hover (só com ponteiro), pressão no clique. */
@@ -53,6 +59,7 @@
   .btn-primary { @apply bg-brand text-brand-ink hover:brightness-110; }
   .btn-wa { @apply bg-wa text-white hover:brightness-110; }
   .btn-light { @apply border-2 border-white text-white hover:bg-white hover:text-black; }
+  .btn-light, .btn-ghost { padding-block: calc(0.75rem - 2px); } /* a borda de 2 px entra na conta: 48 px como os botões cheios */
   .btn-dark { @apply bg-dark text-dark-ink hover:brightness-125; }
   .btn-ghost { @apply border-2 border-ink text-ink hover:bg-ink hover:text-surface; }
 
@@ -144,6 +151,8 @@
   /* Barra fixa mobile: só aparece depois que o CTA do hero sai da tela (com JS). */
   .mbar { transition: transform 0.4s var(--ease); }
   html.js .mbar:not(.on) { transform: translateY(110%); }
+  .mfloat { transition: transform 0.4s var(--ease), visibility 0.4s; }
+  html.js .mfloat:not(.on) { transform: translateY(calc(100% + 2rem)); visibility: hidden; }
 
   /* Vídeo de fundo: o poster (img) fica por baixo; o <video> entra com fade só quando está tocando. */
   .vbg-video { @apply absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700; }

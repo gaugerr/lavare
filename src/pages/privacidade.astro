@@ -13,7 +13,7 @@ const date = /^\d{4}-\d{2}-\d{2}$/.test(d)
   ? new Date(d + 'T12:00:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })
   : d;
 ---
-<Layout path="/privacidade" title={`Privacidade de dados | ${todo(site.business.name, 'business.name')}`} jsonLd={false}>
+<Layout path="/privacidade" title={`Privacidade de dados | ${todo(site.business.name, 'business.name')}`} jsonLd={false} description={`Página de privacidade de dados da ${site.business.name}, em ${site.business.address.city}/${site.business.address.state}.`}>
   <Header tone="dark" />
   <main id="conteudo" tabindex="-1">
     <section class:list={['bg-alt pb-14 sm:pb-20', site.layout.header === 'minimal' ? 'pt-28' : 'pt-14 sm:pt-20']}>

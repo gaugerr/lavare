@@ -1,6 +1,5 @@
 ---
 import { site } from '../config/site';
-import { todo } from '../lib/utils';
 import FotoPendente from './FotoPendente.astro';
 import Media from './Media.astro';
 import Section from './Section.astro';
@@ -15,9 +14,10 @@ const f = site.founder;
           ? <Media image={f.image} ratio="1/1" sizes="208px" class="!rounded-full" />
           : site.photoSlots && <FotoPendente label="perfil" ratio="1/1" class="!rounded-full" />}
       </div>
-      <h2 class="h2 mt-8">{f.title}</h2>
-      <p class="mt-3 text-sm font-semibold text-brand">{f.role} · {todo(f.name, 'nome de quem está por trás')}</p>
-      <div class="mt-5 space-y-4 text-lg text-muted">{f.text.map((p) => <p>{p}</p>)}</div>
+      {f.role && <p class="hs-eyebrow mt-8 justify-center">{f.role}</p>}
+      <h2 class:list={['h2', !f.role && 'mt-8']}>{f.title}</h2>
+      {f.name && <p class="mt-3 text-sm font-semibold text-brand">{f.name}</p>}
+      <div class="mx-auto mt-5 max-w-[36rem] space-y-4 text-lg text-muted">{f.text.map((p) => <p>{p}</p>)}</div>
     </div>
   </Section>
 )}

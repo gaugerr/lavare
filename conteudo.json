@@ -21,8 +21,7 @@
     "eyebrow": "Desde 2006",
     "title": "O cuidado tem aroma",
     "text": [
-      "A Lavare é lavanderia e perfumaria em Erechim, no Rio Grande do Sul, presente no mercado desde 2006.",
-      "TODO: história da Lavare contada pelos donos (origem, valores, rosto da marca)."
+      "A Lavare é lavanderia e perfumaria em Erechim, no Rio Grande do Sul, presente no mercado desde 2006."
     ],
     "stats": []
   },
@@ -126,7 +125,14 @@
       "eyebrow": "",
       "title": "Fale com a Lavare",
       "text": "Escolha o que procura e abrimos uma conversa no WhatsApp, com a mensagem pronta para você revisar e enviar.",
-      "slot": "recepção"
+      "slot": "recepção",
+      "image": {
+        "src": "/img/atendimento.webp",
+        "width": 1000,
+        "height": 1382,
+        "focal": "50% 55%",
+        "alt": "Sala de espera clara e acolhedora, com sofá creme, mesa de madeira e plantas"
+      }
     },
     "layout": {
       "header": "minimal",
@@ -155,7 +161,34 @@
           "message": "Olá! Gostaria de consultar os valores dos serviços de lavanderia."
         },
         "side": "left",
-        "tone": "base"
+        "tone": "base",
+        "groups": [
+          {
+            "label": "Cuidados com roupas",
+            "items": [
+              "Roupas do dia a dia",
+              "Roupas sociais e ternos",
+              "Secagem",
+              "Passadoria"
+            ]
+          },
+          {
+            "label": "Peças especiais",
+            "items": [
+              "Peças delicadas",
+              "Remoção de manchas"
+            ]
+          },
+          {
+            "label": "Para a casa",
+            "items": [
+              "Cobertores e edredons",
+              "Toalhas e roupas de cama",
+              "Tapetes",
+              "Cortinas"
+            ]
+          }
+        ]
       },
       {
         "id": "perfumaria",
@@ -205,19 +238,62 @@
           "title": "Festas e eventos",
           "text": "Toalhas e peças para celebrações."
         }
-      ]
+      ],
+      "cta": {
+        "label": "Conversar sobre o seu estabelecimento",
+        "message": "Olá! Tenho um estabelecimento e gostaria de saber como a Lavare pode atender."
+      }
     },
     "founder": {
-      "title": "Quem está por trás da Lavare",
-      "role": "Lavare",
+      "title": "Quem somos",
+      "role": "Desde 2006 · Erechim",
       "name": "",
       "text": [
-        "Lavanderia e perfumaria em Erechim, no mercado desde 2006.",
-        "TODO: parágrafo curto sobre quem está por trás da Lavare (nome, trajetória, o que move o trabalho)."
-      ]
+        "A Lavare é uma lavanderia e perfumaria de Erechim. Desde 2006, cuida das roupas do dia a dia, das peças que pedem mais atenção e dos ambientes de casas e estabelecimentos da cidade e da região.",
+        "Acreditamos que há cuidados que se sentem: na roupa que volta pronta, no tecido bem tratado, no perfume que acolhe quem chega em casa."
+      ],
+      "image": {
+        "src": "/img/quem-somos.webp",
+        "width": 900,
+        "height": 601,
+        "focal": "52% 55%",
+        "alt": "Roupas dobradas e empilhadas sobre uma bancada de madeira, ao lado de um vaso com capim seco"
+      }
     },
     "hero": {
-      "secondaryLabel": "Ver serviços"
+      "secondaryLabel": "Ver serviços",
+      "image": {
+        "src": "/img/hero.webp",
+        "width": 1400,
+        "height": 2100,
+        "alt": "Toalhas brancas dobradas e empilhadas",
+        "focal": "50% 62%"
+      }
+    },
+    "privacyUrl": "",
+    "privacyPolicy": [
+      "Esta página está sendo preparada. Em caso de dúvida sobre o uso dos seus dados, fale com a Lavare pelo WhatsApp ou pelo telefone."
+    ],
+    "leadInterests": [
+      "Roupas do dia a dia",
+      "Roupas sociais e ternos",
+      "Peças delicadas",
+      "Cobertores e edredons",
+      "Tapetes",
+      "Cortinas",
+      "Toalhas e roupas de cama",
+      "Remoção de manchas",
+      "Secagem",
+      "Passadoria",
+      "Aromatizadores de ambiente",
+      "Home sprays",
+      "Difusores de varetas"
+    ],
+    "logo": {
+      "src": "/img/logo.webp",
+      "width": 168,
+      "height": 168,
+      "alt": "Lavanderia Lavare"
     }
   }
 }

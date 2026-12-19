@@ -2,9 +2,6 @@ import img_logo_redondo_0 from '../assets/logo-redondo.png';
 import img_pexels_932577_1 from '../assets/pexels-932577.jpg';
 import img_pexels_6461392_2 from '../assets/pexels-6461392.jpg';
 import img_pexels_5969414_3 from '../assets/pexels-5969414.jpg';
-import img_recepcao_4 from '../assets/recepcao.jpg';
-import img_fundador_5 from '../assets/fundador.jpg';
-import img_pexels_7691101_6 from '../assets/pexels-7691101.jpg';
 /**
  * Única fonte de dados do site. Preencher SOMENTE com informações reais do cliente.
  * - Obrigatórios vazios (nome, WhatsApp, headline/subheadline do hero, SEO title/description,
@@ -195,12 +192,14 @@ export const site: SiteConfig = {
     "headline": "Há cuidados que se *sentem.*",
     "subheadline": "Da delicadeza de uma roupa bem cuidada ao perfume que transforma sua casa. Há quase duas décadas, a Lavare faz parte desses pequenos momentos.",
     "ctaLabel": "Chamar no WhatsApp",
-    "secondaryLabel": "Ver serviços",
     "image": {
-      "src": img_pexels_7691101_6,
+      "src": "/img/hero.webp",
       "alt": "Toalhas brancas dobradas e empilhadas",
-      "focal": "50% 62%"
-    }
+      "focal": "50% 62%",
+      "width": 1400,
+      "height": 2100
+    },
+    "secondaryLabel": "Ver serviços"
   },
   "services": [
     {
@@ -307,7 +306,34 @@ export const site: SiteConfig = {
         "message": "Olá! Gostaria de consultar os valores dos serviços de lavanderia."
       },
       "side": "left",
-      "tone": "base"
+      "tone": "base",
+      "groups": [
+        {
+          "label": "Cuidados com roupas",
+          "items": [
+            "Roupas do dia a dia",
+            "Roupas sociais e ternos",
+            "Secagem",
+            "Passadoria"
+          ]
+        },
+        {
+          "label": "Peças especiais",
+          "items": [
+            "Peças delicadas",
+            "Remoção de manchas"
+          ]
+        },
+        {
+          "label": "Para a casa",
+          "items": [
+            "Cobertores e edredons",
+            "Toalhas e roupas de cama",
+            "Tapetes",
+            "Cortinas"
+          ]
+        }
+      ]
     },
     {
       "id": "perfumaria",
@@ -357,20 +383,26 @@ export const site: SiteConfig = {
         "title": "Festas e eventos",
         "text": "Toalhas e peças para celebrações."
       }
-    ]
+    ],
+    "cta": {
+      "label": "Conversar sobre o seu estabelecimento",
+      "message": "Olá! Tenho um estabelecimento e gostaria de saber como a Lavare pode atender."
+    }
   },
   "founder": {
-    "title": "Quem está por trás da Lavare",
-    "role": "Lavare",
+    "title": "Quem somos",
+    "role": "Desde 2006 · Erechim",
     "name": "",
     "text": [
-      "Lavanderia e perfumaria em Erechim, no mercado desde 2006.",
-      "TODO: parágrafo curto sobre quem está por trás da Lavare (nome, trajetória, o que move o trabalho)."
+      "A Lavare é uma lavanderia e perfumaria de Erechim. Desde 2006, cuida das roupas do dia a dia, das peças que pedem mais atenção e dos ambientes de casas e estabelecimentos da cidade e da região.",
+      "Acreditamos que há cuidados que se sentem: na roupa que volta pronta, no tecido bem tratado, no perfume que acolhe quem chega em casa."
     ],
     "image": {
-      "src": img_fundador_5,
-      "alt": "Foto ilustrativa de uma pessoa sorrindo de braços cruzados (TODO: trocar pela foto real de quem criou a Lavare)",
-      "focal": "50% 25%"
+      "src": "/img/quem-somos.webp",
+      "width": 900,
+      "height": 601,
+      "focal": "52% 55%",
+      "alt": "Roupas dobradas e empilhadas sobre uma bancada de madeira, ao lado de um vaso com capim seco"
     }
   },
   "team": {
@@ -384,9 +416,11 @@ export const site: SiteConfig = {
     "text": "Escolha o que procura e abrimos uma conversa no WhatsApp, com a mensagem pronta para você revisar e enviar.",
     "slot": "recepção",
     "image": {
-      "src": img_recepcao_4,
-      "alt": "Foto ilustrativa de atendimento na recepção (TODO: trocar pela foto real da Lavare)",
-      "focal": "62% 30%"
+      "src": "/img/atendimento.webp",
+      "width": 1000,
+      "height": 1382,
+      "focal": "50% 55%",
+      "alt": "Sala de espera clara e acolhedora, com sofá creme, mesa de madeira e plantas"
     }
   },
   "leadInterests": [
@@ -397,7 +431,12 @@ export const site: SiteConfig = {
     "Tapetes",
     "Cortinas",
     "Toalhas e roupas de cama",
-    "Remoção de manchas"
+    "Remoção de manchas",
+    "Secagem",
+    "Passadoria",
+    "Aromatizadores de ambiente",
+    "Home sprays",
+    "Difusores de varetas"
   ],
   "photoSlots": true,
   "benefits": [],
@@ -410,8 +449,10 @@ export const site: SiteConfig = {
     "navLabel": ""
   },
   "logo": {
-    "src": img_logo_redondo_0,
-    "alt": "Lavanderia Lavare"
+    "src": "/img/logo.webp",
+    "alt": "Lavanderia Lavare",
+    "width": 168,
+    "height": 168
   },
   "benefitsImage": null,
   "gallery": [],
@@ -419,8 +460,7 @@ export const site: SiteConfig = {
     "eyebrow": "Desde 2006",
     "title": "O cuidado tem aroma",
     "text": [
-      "A Lavare é lavanderia e perfumaria em Erechim, no Rio Grande do Sul, presente no mercado desde 2006.",
-      "TODO: história da Lavare contada pelos donos (origem, valores, rosto da marca)."
+      "A Lavare é lavanderia e perfumaria em Erechim, no Rio Grande do Sul, presente no mercado desde 2006."
     ],
     "image": {
       "src": img_pexels_6461392_2,
@@ -439,9 +479,11 @@ export const site: SiteConfig = {
     "title": ""
   },
   "faq": [],
-  "privacyUrl": "/privacidade",
+  "privacyUrl": "",
   "privacyUpdated": "",
-  "privacyPolicy": [],
+  "privacyPolicy": [
+    "Esta página está sendo preparada. Em caso de dúvida sobre o uso dos seus dados, fale com a Lavare pelo WhatsApp ou pelo telefone."
+  ],
   "credit": {
     "enabled": true,
     "label": "Desenvolvido por",

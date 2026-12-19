@@ -5,7 +5,7 @@ import { site } from '../config/site';
 import { theme } from '../lib/theme';
 import { todo } from '../lib/utils';
 
-const { path = '/', noindex = false, title: pageTitle, jsonLd = true } = Astro.props as { path?: string; noindex?: boolean; title?: string; jsonLd?: boolean };
+const { path = '/', noindex = false, title: pageTitle, jsonLd = true, description: pageDescription, canonical: withCanonical = true } = Astro.props as { path?: string; noindex?: boolean; title?: string; jsonLd?: boolean; description?: string; canonical?: boolean };
 const { colors: c, fonts: f, radius } = theme;
 const vars = `--c-brand:${c.brand};--c-brand-ink:${c.brandInk};--c-ink:${c.ink};--c-muted:${c.muted};--c-surface:${c.surface};--c-alt:${c.alt};--c-line:${c.line};--c-dark:${c.dark};--c-dark-ink:${c.darkInk};--f-display:${f.display};--f-body:${f.body};--r:${radius}${f.script ? `;--f-script:${f.script}` : ''}${f.heavy ? `;--f-heavy:${f.heavy}` : ''}${theme.gradient ? `;--g1:${theme.gradient[0]};--g2:${theme.gradient[1]}` : ''}`;
 const faces = f.files
@@ -16,7 +16,8 @@ const faces = f.files
 
 const title = pageTitle ?? todo(site.seo.title, 'seo.title');
 const description = todo(site.seo.description, 'seo.description');
-const canonical = site.url ? site.url + path : '';
+const metaDescription = pageDescription ?? description; // só o <meta name="description">; o Open Graph continua com a descrição do site
+const pageUrl = site.url ? site.url + path : '';
 const og = site.seo.ogImage && (site.seo.ogImage.startsWith('http') ? site.seo.ogImage : site.url + site.seo.ogImage);
 const hidden = noindex || !site.indexable;
 ---
@@ -26,10 +27,10 @@ const hidden = noindex || !site.indexable;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <meta name="theme-color" content={c.surface} />
     {hidden && <meta name="robots" content="noindex, nofollow" />}
-    {canonical && <link rel="canonical" href={canonical} />}
+    {pageUrl && withCanonical && <link rel="canonical" href={pageUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {faces && <style is:inline set:html={faces} />}
     {f.files.filter((x) => x.preload).map((x) => <link rel="preload" as="font" type="font/woff2" href={x.file} crossorigin />)}
@@ -38,10 +39,11 @@ const hidden = noindex || !site.indexable;
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {canonical && <meta property="og:url" content={canonical} />}
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
     {og && <meta property="og:image" content={og} />}
     <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
     {jsonLd && <JsonLd />}
+    <noscript><style>[data-lead-form]{display:none}</style></noscript>
     <script is:inline>
       // `js` ativa os estados iniciais de reveal; fica de fora com prefers-reduced-motion ou motion=none.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.motion !== 'none') {

@@ -19,13 +19,13 @@ const tones = {
   brand: 'bg-brand text-brand-ink [--eyebrow:currentColor]',
 };
 ---
-<section id={id} aria-labelledby={id && title ? `${id}-titulo` : undefined} class:list={['py-16 sm:py-24', tones[tone], cls]}>
+<section id={id} aria-labelledby={id && title ? `${id}-titulo` : undefined} class:list={['py-14 sm:py-20 lg:py-24', tones[tone], cls]}>
   <div class:list={['wrap', narrow && 'max-w-3xl']}>
     {title && (
-      <header class:list={['mb-10 sm:mb-14', heading === 'center' && 'text-center']} data-reveal="up">
+      <header class:list={['mb-10 sm:mb-12', heading === 'center' && 'text-center']} data-reveal="up">
         {eyebrow && <p class:list={['eyebrow', heading === 'center' && 'justify-center']}>{eyebrow}</p>}
         <h2 class="h2" id={id ? `${id}-titulo` : undefined}>{parts(title).map((p, i) => (i % 2 ? <em class="script">{p}</em> : p))}</h2>
-        {lede && <p class:list={['mt-4 max-w-2xl', tone !== 'brand' && 'opacity-80', heading === 'center' && 'mx-auto']}>{lede}</p>}
+        {lede && <p class:list={['lede mt-4', tone !== 'brand' && 'opacity-80', heading === 'center' && 'mx-auto']}>{lede}</p>}
       </header>
     )}
     <slot />

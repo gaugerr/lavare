@@ -16,33 +16,63 @@ const dark = f?.tone === 'dark';
 const soft = dark ? 'text-dark-ink/80' : 'text-muted';
 const right = f?.side === 'right';
 const wide = list.length > 4;
+// `groups` (opcional, só em conteudo.json → extras.frentes) agrupa os serviços por título; sem ele a lista fica corrida.
+const groups = (f as { groups?: { label: string; items: string[] }[] } | undefined)?.groups;
+const Title = 'h4'; // com grupos, o título do grupo é o h3 e o do serviço desce para h4
+const blocks = groups
+  ? [...groups.map((g) => ({ label: g.label, items: g.items.map((t) => list.find((s) => s.title === t)).filter((s) => !!s) as typeof list })),
+     // serviço que ficou fora de todos os grupos continua aparecendo, num bloco sem título
+     { label: '', items: list.filter((s) => !groups.some((g) => g.items.includes(s.title))) }].filter((b) => b.items.length)
+  : [];
 ---
 {f && f.title && list.length > 0 && (
-  <Section id={f.id} tone={f.tone ?? 'base'} class={dark ? '[--eyebrow:currentColor]' : ''}>
+  <Section id={f.id} tone={f.tone ?? 'base'} class:list={[dark && '[--eyebrow:currentColor]', which !== 'frente2' && !dark && 'lg:pt-16']}>
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class:list={[f.photo ? 'lg:col-span-5' : 'lg:col-span-4 lg:sticky lg:top-24 lg:self-start', right && 'lg:order-2']} data-reveal="up">
         {f.eyebrow && <p class="eyebrow">{f.eyebrow}</p>}
         <h2 class="h2">{f.title.split('*').map((p, i) => (i % 2 ? <em class="script">{p}</em> : p))}</h2>
-        {f.text && <p class:list={['mt-4 text-lg', soft]}>{f.text}</p>}
-        {f.cta && <Button href={waLink(site.business.whatsapp, f.cta.message)} variant={dark ? 'light' : 'ghost'} arrow class="mt-6">{f.cta.label}</Button>}
+        {f.text && <p class:list={['lede mt-4', soft]}>{f.text}</p>}
+        {f.cta && <Button href={waLink(site.business.whatsapp, f.cta.message)} variant={dark ? 'light' : 'primary'} arrow class="mt-6">{f.cta.label}</Button>}
         {f.photo && (
-          <div class="mt-10 max-w-xs">
-            {pic ? <Media image={pic} ratio="4/5" sizes="(min-width:1024px) 25vw, 70vw" zoom /> : site.photoSlots && <FotoPendente label={f.slot} />}
+          <div class="mt-10 sm:max-w-sm lg:max-w-none">
+            {pic ? <Media image={pic} ratio="4/5" sizes="(min-width:1024px) 35vw, (min-width:640px) 384px, 100vw" zoom /> : site.photoSlots && <FotoPendente label={f.slot} />}
           </div>
         )}
       </div>
-      <ul class:list={['grid content-start gap-x-10', f.photo ? 'lg:col-span-7 lg:self-center' : 'lg:col-span-8', wide && 'sm:grid-cols-2']}>
-        {list.map((s, i) => (
-          <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
-            <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
-            <div>
-              <h3 class="font-display text-2xl font-semibold leading-tight">{s.title}</h3>
-              {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
-              {s.price && <p class="mt-1 text-sm font-semibold">{s.price}</p>}
+      {blocks.length > 0 ? (
+        <div class="lg:col-span-8">
+          {blocks.map((b, bi) => (
+            <div class:list={[bi > 0 && 'mt-6']}>
+              {b.label && <h3 class="hs-eyebrow !mb-3">{b.label}</h3>}
+              <ul class="grid content-start gap-x-10 sm:grid-cols-2">
+                {b.items.map((s, i) => (
+                  <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
+                    <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
+                    <div>
+                      <Title class="h3c">{s.title}</Title>
+                      {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
+                      {s.price && <p class="mt-1 text-sm font-semibold">{s.price}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </li>
-        ))}
-      </ul>
+          ))}
+        </div>
+      ) : (
+        <ul class:list={['grid content-start gap-x-10', f.photo ? 'lg:col-span-7 lg:self-start' : 'lg:col-span-8', wide && 'sm:grid-cols-2']}>
+          {list.map((s, i) => (
+            <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
+              <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
+              <div>
+                <h3 class="h3c">{s.title}</h3>
+                {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
+                {s.price && <p class="mt-1 text-sm font-semibold">{s.price}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   </Section>
 )}

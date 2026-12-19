@@ -1,6 +1,6 @@
 ---
 import { site } from '../config/site';
-import { waLink } from '../lib/utils';
+import { telLink, waLink } from '../lib/utils';
 import Button from './Button.astro';
 
 const b = site.business;
@@ -9,15 +9,18 @@ const wa = waLink(b.whatsapp, site.whatsappMessage);
 {site.mobileBar && (
   <div data-mbar class="mbar fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-line bg-surface/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">
     <Button href={wa} variant="wa" class="flex-1">WhatsApp</Button>
-    {b.phone && <Button href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} variant="ghost" class="flex-1">Ligar</Button>}
+    {b.phone && <Button href={telLink(b.phone)} variant="ghost" class="flex-1">Ligar</Button>}
   </div>
 )}
 <script>
-  // Mostra a barra quando o CTA do hero sai da tela; sem CTA na página (ex.: privacidade), mostra direto.
-  const bar = document.querySelector('[data-mbar]');
+  // Mostra barra e botão flutuante quando o CTA do hero sai da tela; sem CTA na página (ex.: privacidade), mostra direto.
+  // O flutuante (data-nofrm) também some enquanto o formulário está na tela, pois o formulário já tem o seu botão.
+  const els = document.querySelectorAll('[data-mbar]');
   const cta = document.querySelector('[data-cta]');
-  if (bar) {
-    if (cta) new IntersectionObserver(([e]) => bar.classList.toggle('on', !e.isIntersecting)).observe(cta);
-    else bar.classList.add('on');
-  }
+  const form = document.querySelector('[data-lead-form]');
+  let ctaOn = false, formOn = false;
+  const sync = () => els.forEach((e) => e.classList.toggle('on', !ctaOn && !(formOn && e.hasAttribute('data-nofrm'))));
+  if (cta) new IntersectionObserver(([e]) => { ctaOn = e.isIntersecting; sync(); }).observe(cta);
+  if (form) new IntersectionObserver(([e]) => { formOn = e.isIntersecting; sync(); }).observe(form);
+  sync();
 </script>

@@ -1,6 +1,6 @@
 ---
 import { site } from '../config/site';
-import { digits } from '../lib/utils';
+import { digits, phoneIntl } from '../lib/utils';
 
 const b = site.business;
 const a = b.address;
@@ -17,7 +17,7 @@ if (b.name && a.city) {
     legalName: b.legalName,
     description: b.description || site.seo.description,
     url: base,
-    telephone: b.phone || (b.whatsapp && `+${digits(b.whatsapp)}`),
+    telephone: (b.phone && phoneIntl(b.phone)) || (b.whatsapp && `+${digits(b.whatsapp)}`),
     email: b.email,
     image: site.seo.ogImage && (site.seo.ogImage.startsWith('http') ? site.seo.ogImage : base + site.seo.ogImage),
     hasMap: b.mapsUrl,
