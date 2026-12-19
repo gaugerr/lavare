@@ -371,8 +371,22 @@
       "title": "Um espaço pensado para acolher.",
       "images": [
         {
-          "placeholder": "Fachada",
-          "hint": "Aqui vai a foto da fachada da Lavare"
+          "file": "espaco/fachada.jpg",
+          "alt": "Fachada azul da Lavanderia Lavare, com a vitrine adesivada, a porta de vidro com o cartaz dos 20 anos e o número 96",
+          "focal": "40% 50%",
+          "caption": "Fachada"
+        },
+        {
+          "file": "espaco/entrada-e-vitrine.jpg",
+          "alt": "Entrada da Lavare vista da calçada, com a palmeira, a vitrine com o logo e a porta de vidro",
+          "focal": "30% 50%",
+          "caption": "Entrada"
+        },
+        {
+          "file": "espaco/vitrine-detalhe.jpg",
+          "alt": "Vitrine da Lavare com o logo, o telefone, o WhatsApp e o Instagram, e a porta com o cartaz “Conecte-se com a Lavare” dos 20 anos",
+          "focal": "50% 50%",
+          "caption": "Vitrine"
         },
         {
           "placeholder": "Recepção",
@@ -381,10 +395,6 @@
         {
           "placeholder": "Interior",
           "hint": "Aqui vai a foto do interior da Lavare"
-        },
-        {
-          "placeholder": "Detalhes do ambiente",
-          "hint": "Aqui vai a foto de detalhes do ambiente"
         }
       ]
     },
