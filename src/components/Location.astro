@@ -1,0 +1,62 @@
+---
+// Seção "Onde estamos": mapa do Google carregado só depois do clique (nenhuma requisição ao Google antes disso).
+// Os dados vêm de conteudo.json → extras.location; endereço, nome e link do Maps vêm de site.business.
+import { site } from '../config/site';
+import Section from './Section.astro';
+
+const loc = (site as unknown as { location?: { eyebrow: string; title: string; text: string; notice: string; buttonLabel: string; linkLabel: string; embed: string } }).location;
+const b = site.business;
+const a = b.address;
+const addr = [[a.street, a.district].filter(Boolean).join(' – '), [[a.city, a.state].filter(Boolean).join('/'), a.zip].filter(Boolean).join(' · ')].filter(Boolean);
+---
+{loc && loc.embed && (
+  <Section id="onde-estamos" tone="alt">
+    <div role="region" aria-labelledby="onde-estamos-titulo">
+    <div class="mx-auto max-w-2xl text-center" data-reveal="up">
+      {loc.eyebrow && <p class="hs-eyebrow justify-center">{loc.eyebrow}</p>}
+      <h2 class="h2" id="onde-estamos-titulo">{loc.title}</h2>
+      {loc.text && <p class="lede mx-auto mt-4 text-muted">{loc.text}</p>}
+    </div>
+    <div class="mt-10 sm:mt-12" data-reveal="up">
+      <div id="mapa-card" data-map-card data-src={loc.embed} data-title={`Mapa da localização da ${b.name} em ${a.city}`} tabindex="-1"
+        class="relative h-96 overflow-hidden rounded-3xl border border-line bg-surface/55 sm:h-[28rem] lg:h-[32rem]">
+        <div aria-hidden="true" class="absolute inset-0 opacity-60" style="background-image:linear-gradient(var(--c-line) 1px,transparent 1px),linear-gradient(90deg,var(--c-line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at center,transparent 25%,#000 85%);mask-image:radial-gradient(ellipse at center,transparent 25%,#000 85%)"></div>
+        <div class="relative flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
+          <span class="grid size-14 place-items-center rounded-full border border-brand/40 bg-surface text-brand">
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+          </span>
+          <p class="font-display text-2xl leading-tight sm:text-3xl">{b.name}</p>
+          <p class="text-muted">{addr.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+          <div data-map-load class="mt-2 flex flex-col items-center gap-3">
+            <button type="button" class="btn btn-primary" aria-controls="mapa-card">{loc.buttonLabel}</button>
+            {loc.notice && <p class="max-w-xs text-sm text-muted">{loc.notice}</p>}
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-map-status></p>
+      <div class="mt-4 flex flex-col items-center justify-between gap-1 text-center sm:flex-row sm:text-left">
+        <p class="text-muted">{addr.join(', ')}</p>
+        {b.mapsUrl && <a href={b.mapsUrl} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-brand underline underline-offset-4">{loc.linkLabel}<span class="sr-only"> (abre em nova aba)</span></a>}
+      </div>
+    </div>
+    </div>
+  </Section>
+)}
+<script>
+  const card = document.querySelector<HTMLElement>('[data-map-card]');
+  const btn = card?.querySelector<HTMLButtonElement>('[data-map-load] button');
+  const status = document.querySelector<HTMLElement>('[data-map-status]');
+  btn?.addEventListener('click', () => {
+    if (!card?.dataset.src) return;
+    const f = document.createElement('iframe');
+    f.title = card.dataset.title ?? 'Mapa';
+    f.allowFullscreen = true;
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); // antes do src, para valer já na primeira requisição
+    f.className = 'absolute inset-0 size-full border-0';
+    f.src = card.dataset.src;
+    f.addEventListener('load', () => { if (status) status.textContent = 'Mapa carregado.'; });
+    if (status) status.textContent = 'Carregando o mapa…';
+    card.replaceChildren(f);
+    card.focus(); // o botão saiu do DOM: o foco vai para o cartão, sem entrar no iframe
+  });
+</script>

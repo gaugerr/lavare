@@ -20,10 +20,11 @@ import Audience from '../components/Audience.astro';
 import Founder from '../components/Founder.astro';
 import Team from '../components/Team.astro';
 import LeadForm from '../components/LeadForm.astro';
+import Location from '../components/Location.astro';
 import { site, type SectionName } from '../config/site';
 
 // Ordem e presença das seções vêm de site.sections.
-const registry: Record<SectionName, any> = { hero: Hero, about: About, services: Services, benefits: Benefits, gallery: Gallery, video: VideoSection, universes: Universes, frente1: Frente, frente2: Frente, audience: Audience, founder: Founder, team: Team, lead: LeadForm, testimonials: Testimonials, cta: CtaBand, cta2: CtaBand, faq: FAQ, contact: Contact };
+const registry: Record<SectionName | 'location', any> = { hero: Hero, about: About, services: Services, benefits: Benefits, gallery: Gallery, video: VideoSection, universes: Universes, frente1: Frente, frente2: Frente, audience: Audience, founder: Founder, team: Team, lead: LeadForm, testimonials: Testimonials, cta: CtaBand, cta2: CtaBand, faq: FAQ, contact: Contact, location: Location };
 ---
 <Layout>
   <Header tone={site.layout.hero === 'editorial-split' ? 'dark' : 'light'} />

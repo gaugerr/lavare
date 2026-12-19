@@ -118,7 +118,8 @@ export const site: SiteConfig = {
     "audience",
     "frente2",
     "lead",
-    "founder"
+    "founder",
+    "location"
   ],
   "layout": {
     "hero": "editorial-split",
@@ -490,5 +491,14 @@ export const site: SiteConfig = {
     "name": "Gustavo Gauger",
     "whatsapp": "5551980614158",
     "message": "Olá! Vi seu crédito no site da {empresa} e gostaria de conversar sobre a criação de um site profissional."
+  },
+  "location": {
+    "eyebrow": "Onde estamos",
+    "title": "Estamos por perto.",
+    "text": "Encontre a Lavare em Erechim. Será um prazer receber você.",
+    "notice": "O mapa do Google será carregado somente quando você clicar.",
+    "buttonLabel": "Carregar mapa",
+    "linkLabel": "Abrir no Google Maps",
+    "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3534.265366061611!2d-52.26259219999999!3d-27.647260399999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94e313e454456011%3A0x31b73ec5ad21de87!2sLavanderia%20Lavare!5e0!3m2!1spt-BR!2sbr!4v1797698547194!5m2!1spt-BR!2sbr"
   }
 };

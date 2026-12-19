@@ -43,7 +43,7 @@ const hidden = noindex || !site.indexable;
     {og && <meta property="og:image" content={og} />}
     <meta name="twitter:card" content={og ? 'summary_large_image' : 'summary'} />
     {jsonLd && <JsonLd />}
-    <noscript><style>[data-lead-form]{display:none}</style></noscript>
+    <noscript><style>[data-lead-form],[data-map-load]{display:none}</style></noscript>
     <script is:inline>
       // `js` ativa os estados iniciais de reveal; fica de fora com prefers-reduced-motion ou motion=none.
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.motion !== 'none') {

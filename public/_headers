@@ -1,7 +1,7 @@
 # Cloudflare Pages. O Pages já envia Referrer-Policy e X-Content-Type-Options; não repetidos aqui.
 # CSP: o site usa scripts e estilos inline (scripts de componentes Astro, <style> das fontes e atributos style=),
-# por isso script-src e style-src levam 'unsafe-inline'. Não há eval, scripts externos, fontes externas nem iframes.
+# por isso script-src e style-src levam 'unsafe-inline'. Não há eval nem scripts ou fontes externos. frame-src libera só o embed do Google Maps (seção "Onde estamos"), carregado apenas depois do clique.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; frame-src https://www.google.com/maps/; connect-src 'self'; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), accelerometer=(), gyroscope=(), magnetometer=(), browsing-topics=()
