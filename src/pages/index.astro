@@ -29,7 +29,7 @@ const registry: Record<SectionName | 'location' | 'espaco', any> = { hero: Hero,
 ---
 <Layout>
   <Header tone={site.layout.hero === 'editorial-split' ? 'dark' : 'light'} />
-  <main id="conteudo" tabindex="-1">
+  <main id="conteudo" tabindex="-1" class:list={[(site.hero as { tone?: string }).tone === 'white' && 'bg-white']}>
     {site.sections.map((name) => { const C = registry[name]; return <C which={name} />; })}
   </main>
   <Footer />

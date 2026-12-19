@@ -7,7 +7,7 @@ import Section from './Section.astro';
 const f = site.founder;
 ---
 {f.title && (
-  <Section id="quemsomos" tone="base">
+  <Section id="quemsomos" tone={(f as { tone?: 'base' | 'white' | 'alt' | 'dark' }).tone ?? 'base'}>
     <div class="mx-auto max-w-2xl text-center" data-reveal="up">
       <div class="mx-auto w-44 sm:w-52">
         {f.image

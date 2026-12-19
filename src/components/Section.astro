@@ -3,7 +3,7 @@ import { parts } from '../lib/utils';
 
 interface Props {
   id?: string;
-  tone?: 'base' | 'alt' | 'dark' | 'brand';
+  tone?: 'base' | 'white' | 'alt' | 'dark' | 'brand';
   title?: string;
   eyebrow?: string;
   lede?: string;
@@ -14,8 +14,9 @@ interface Props {
 const { id, tone = 'base', title, eyebrow, lede, heading = 'left', narrow = false, class: cls } = Astro.props;
 const tones = {
   base: 'bg-surface text-ink',
+  white: 'bg-white text-ink',
   alt: 'bg-alt text-ink',
-  dark: 'bg-dark text-dark-ink',
+  dark: 'bg-dark text-dark-ink [--hs-eyebrow:var(--c-azul-claro)] [--hs-dash:var(--c-azul-claro)]',
   brand: 'bg-brand text-brand-ink [--eyebrow:currentColor]',
 };
 ---

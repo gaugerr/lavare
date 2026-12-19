@@ -66,8 +66,8 @@ const blocks = groups
                 {b.label && <h3 class="hs-eyebrow !mb-3">{b.label}</h3>}
                 <ul class="grid content-start gap-x-10 sm:grid-cols-2">
                   {b.items.map((s, i) => (
-                    <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
-                      <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
+                    <li class:list={['flex gap-4 border-t py-5', dark ? 'border-azul-claro/30' : 'border-azul/25']} data-reveal="up" style={`--i:${i % 4}`}>
+                      <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-azul-claro/50 text-azul-claro' : 'border-azul/50 text-azul']}><Icon name={s.icon} class="size-6" /></span>
                       <div>
                         <Title class="h3c">{s.title}</Title>
                         {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
@@ -82,8 +82,8 @@ const blocks = groups
         ) : (
           <ul class:list={['grid content-start gap-x-10', wide && 'sm:grid-cols-2']}>
             {list.map((s, i) => (
-              <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
-                <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
+              <li class:list={['flex gap-4 border-t py-5', dark ? 'border-azul-claro/30' : 'border-azul/25']} data-reveal="up" style={`--i:${i % 4}`}>
+                <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-azul-claro/50 text-azul-claro' : 'border-azul/50 text-azul']}><Icon name={s.icon} class="size-6" /></span>
                 <div>
                   <h3 class="h3c">{s.title}</h3>
                   {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
@@ -98,7 +98,7 @@ const blocks = groups
             {galeria.map((g, k) => (
               <li class={gspan(k)}>
                 {g.tipo === 'foto' ? (
-                  <GalleryTile group="perfumaria" label="Fotos da Perfumaria" alt={g.alt} caption={g.caption} class="rounded-3xl border border-current/20">
+                  <GalleryTile group="perfumaria" label="Fotos da Perfumaria" alt={g.alt} caption={g.caption} class="rounded-3xl border border-azul-claro/25">
                     <Image src={g.src} alt={g.alt} widths={[480, 768, 1080, 1440, 1800]} sizes={k === 0 ? '(min-width:1024px) 420px, (min-width:640px) 460px, 100vw' : '(min-width:1024px) 210px, (min-width:640px) 230px, 50vw'} format="webp" quality={72} loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" style={`object-position:${g.focal ?? 'center'}`} />
                   </GalleryTile>
                 ) : (

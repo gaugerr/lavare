@@ -28,7 +28,7 @@ const hidden = noindex || !site.indexable;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={metaDescription} />
-    <meta name="theme-color" content={c.surface} />
+    <meta name="theme-color" content={(site.hero as { tone?: string }).tone === 'white' ? '#ffffff' : c.surface} />
     {hidden && <meta name="robots" content="noindex, nofollow" />}
     {pageUrl && withCanonical && <link rel="canonical" href={pageUrl} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
