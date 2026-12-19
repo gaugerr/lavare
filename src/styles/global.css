@@ -31,6 +31,8 @@
   body { @apply bg-surface text-ink font-sans antialiased; }
   /* Anel duplo: visível em qualquer fundo (claro, escuro ou cor da marca). */
   :focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; box-shadow: 0 0 0 5px var(--c-surface); }
+  /* Cormorant é fina: sem peso explícito, todo texto em fonte display sai em 600 (títulos .h2 e .hs-title definem o próprio peso). */
+  .font-display { font-weight: 600; }
   html[data-caps] .font-display { text-transform: uppercase; letter-spacing: 0.02em; font-weight: 700; }
 }
 
@@ -38,7 +40,7 @@
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .eyebrow { @apply mb-4 flex items-center gap-3 text-sm font-semibold uppercase tracking-widest before:h-px before:w-8 before:bg-current; color: var(--eyebrow, var(--c-brand)); }
   /* Palavra de destaque em caligrafia (`*assim*` no título); só existe se a identidade define `fonts.script`. */
-  .script { white-space: nowrap; font-family: var(--f-script, inherit); font-style: normal; font-weight: 400; font-size: 1.3em; line-height: 0.8; letter-spacing: 0; }
+  .script { white-space: nowrap; font-family: var(--f-script, inherit); font-style: normal; font-weight: 700; /* Sacramento só tem o peso 400: 700 pede negrito sintético, que engrossa o traço da caligrafia (funciona também com o degradê) */ font-size: 1.3em; line-height: 0.8; letter-spacing: 0; }
   /* Degradê da marca: só onde há `--g1/--g2` (identidade com `gradient`). */
   .grad { background: linear-gradient(100deg, var(--g1, var(--c-brand)), var(--g2, var(--c-brand))); color: #fff; }
   html[data-eyebrow='badge'] .eyebrow { @apply w-fit rounded-full px-4 py-1.5 text-xs tracking-[0.14em] before:hidden; font-family: var(--f-heavy, inherit); font-weight: 700; color: #fff !important; background: linear-gradient(100deg, var(--g1), var(--g2)); }
@@ -46,9 +48,9 @@
   p, li { text-wrap: pretty; }
   /* Palavra em caligrafia dentro de título de seção: linha mais alta para o descendente não tocar o texto de apoio (o título do Hero é h1 e fica de fora). */
   h2 .script { line-height: 1; }
-  .h2 { @apply font-display; font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.01em; }
+  .h2 { @apply font-display; font-weight: 500; font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.01em; }
   /* Título de item de card (abaixo do H2) e frase de apoio do título. */
-  .h3c { @apply font-display font-medium leading-tight; font-size: 1.25rem; }
+  .h3c { @apply font-display font-semibold leading-tight; font-size: 1.25rem; }
   .lede { max-width: 34rem; font-size: 1.0625rem; line-height: 1.65; }
   @media (min-width: 640px) { .h3c { font-size: 1.375rem; } .lede { font-size: 1.125rem; } }
   .display { @apply font-display tracking-tight text-balance; font-size: clamp(2.6rem, 8.5vw, 5.75rem); line-height: 0.98; }
@@ -100,7 +102,7 @@
   .hd-panel { position: absolute; right: 1rem; top: calc(100% + 0.5rem); width: min(18rem, calc(100vw - 2rem)); visibility: hidden; opacity: 0; transform: translateY(-0.5rem); border: 1px solid var(--c-line); border-radius: 1.5rem; background: var(--c-surface); padding: 0.75rem; box-shadow: 0 18px 40px rgb(41 37 46 / 0.16); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s; }
   @media (min-width: 640px) { .hd-panel { right: 2rem; } }
   [aria-expanded='true'] ~ .hd-panel { visibility: visible; opacity: 1; transform: none; }
-  .hd-plink { display: flex; min-height: 3rem; align-items: center; justify-content: space-between; border-radius: 0.875rem; padding: 0 0.75rem; font-family: var(--f-display); font-size: 1.375rem; transition: background-color 0.2s, color 0.2s; }
+  .hd-plink { display: flex; min-height: 3rem; align-items: center; justify-content: space-between; border-radius: 0.875rem; padding: 0 0.75rem; font-family: var(--f-display); font-weight: 600; font-size: 1.375rem; transition: background-color 0.2s, color 0.2s; }
   .hd-plink:hover { background: color-mix(in srgb, var(--c-alt) 28%, transparent); color: var(--c-brand); }
   .hd-plink:active { background: color-mix(in srgb, var(--c-alt) 45%, transparent); }
   .hd-arrow { font-size: 0.875rem; color: var(--c-brand); transition: transform 0.25s var(--ease); }
@@ -137,7 +139,7 @@
   .hs-media .vbg-toggle { top: auto; bottom: 1rem; }
   .hs-eyebrow { @apply mb-5 flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] sm:text-xs sm:tracking-[0.22em] sm:before:h-px sm:before:w-8; color: var(--hs-eyebrow, var(--c-azul-ink)); font-family: var(--f-heavy, inherit); }
   @media (min-width: 640px) { .hs-eyebrow::before { background: var(--hs-dash, var(--c-azul)); } }
-  .hs-title { @apply font-display text-balance; font-weight: 500; font-size: clamp(3.1rem, 14vw, 4.5rem); line-height: 0.95; letter-spacing: -0.01em; }
+  .hs-title { @apply font-display text-balance; font-weight: 600; font-size: clamp(3.1rem, 14vw, 4.5rem); line-height: 0.95; letter-spacing: -0.01em; }
   @media (min-width: 1024px) { .hs-title { font-size: clamp(3.25rem, 5vw, 5.5rem); } }
   .hs-title .script { color: var(--c-brand); }
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {

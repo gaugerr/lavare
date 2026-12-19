@@ -11,7 +11,7 @@ const addr = [[a.street, a.district].filter(Boolean).join(' – '), [[a.city, a.
 const social = [['Instagram', b.social.instagram], ['Facebook', b.social.facebook]].filter(([, u]) => u);
 const head = 'text-sm font-semibold text-azul-claro';
 ---
-<footer id={site.sections.includes('contact') ? undefined : 'contato'} class="bg-dark pb-24 pt-10 text-dark-ink lg:pb-12">
+<footer id={site.sections.includes('contact') ? undefined : 'contato'} class="bg-dark pb-24 pt-10 font-medium text-dark-ink lg:pb-12">
   <div class="wrap grid grid-cols-2 gap-x-6 gap-y-8 text-sm md:grid-cols-12">
     <div class="col-span-2 md:col-span-3">
       <p class="font-display text-2xl">{todo(b.name, 'business.name')}</p>
@@ -50,10 +50,10 @@ const head = 'text-sm font-semibold text-azul-claro';
     )}
   </div>
   <div class="wrap mt-8"><div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-azul-claro/25 pt-4 text-sm">
-    <span class="opacity-70">© {new Date().getFullYear()} {todo(b.name, 'business.name')}</span>
-    {site.privacyUrl && <a href={site.privacyUrl} class="inline-flex min-h-11 items-center underline-offset-4 opacity-80 hover:underline lg:min-h-8">Privacidade de dados</a>}
+    <span class="opacity-90">© {new Date().getFullYear()} {todo(b.name, 'business.name')}</span>
+    {site.privacyUrl && <a href={site.privacyUrl} class="inline-flex min-h-11 items-center underline-offset-4 opacity-90 hover:underline lg:min-h-8">Privacidade de dados</a>}
     {c.enabled && (
-      <a href={creditHref} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100 lg:min-h-8">
+      <a href={creditHref} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 opacity-90 transition-opacity hover:opacity-100 focus-visible:opacity-100 lg:min-h-8">
         {c.label} <span class="font-semibold underline decoration-current/40 underline-offset-4">{c.name}</span>
       </a>
     )}

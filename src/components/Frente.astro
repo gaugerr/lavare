@@ -17,7 +17,7 @@ const f = site.frentes[which === 'frente2' ? 1 : 0];
 const list = f ? site.services.filter((s) => f.kind.includes(s.kind ?? '')) : [];
 const pic = f?.image ?? list.find((s) => s.image)?.image;
 const dark = f?.tone === 'dark';
-const soft = dark ? 'text-dark-ink/80' : 'text-muted';
+const soft = dark ? 'text-dark-ink/90 font-[450]' : 'text-muted';
 const right = f?.side === 'right';
 const wide = list.length > 4;
 // `groups` (opcional, só em conteudo.json → extras.frentes) agrupa os serviços por título; sem ele a lista fica corrida.
