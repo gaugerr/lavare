@@ -119,6 +119,7 @@ export const site: SiteConfig = {
     "frente2",
     "lead",
     "founder",
+    "espaco",
     "location"
   ],
   "layout": {
@@ -347,7 +348,36 @@ export const site: SiteConfig = {
       "slot": "perfumaria",
       "photo": true,
       "side": "right",
-      "tone": "dark"
+      "tone": "dark",
+      "gallery": [
+        {
+          "file": "perfumaria/frasco-e-lavanda.jpg",
+          "alt": "Frasco de vidro com rolha e flores secas de lavanda sobre superfície cinza",
+          "focal": "50% 50%"
+        },
+        {
+          "file": "perfumaria/lavanda-papel-kraft.jpg",
+          "alt": "Ramo de lavanda sobre papel kraft",
+          "focal": "50% 15%"
+        },
+        {
+          "file": "perfumaria/lavanda-detalhe.jpg",
+          "alt": "Flores de lavanda em detalhe sobre fundo claro",
+          "focal": "15% 35%"
+        },
+        {
+          "placeholder": "Aromatizadores de ambiente",
+          "hint": "Aqui vai a foto dos aromatizadores"
+        },
+        {
+          "placeholder": "Home sprays",
+          "hint": "Aqui vai a foto dos home sprays"
+        },
+        {
+          "placeholder": "Difusores de varetas",
+          "hint": "Aqui vai a foto dos difusores de varetas"
+        }
+      ]
     }
   ],
   "audience": {
@@ -500,5 +530,27 @@ export const site: SiteConfig = {
     "buttonLabel": "Carregar mapa",
     "linkLabel": "Abrir no Google Maps",
     "embed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3534.265366061611!2d-52.26259219999999!3d-27.647260399999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94e313e454456011%3A0x31b73ec5ad21de87!2sLavanderia%20Lavare!5e0!3m2!1spt-BR!2sbr!4v1797698547194!5m2!1spt-BR!2sbr"
+  },
+  "espaco": {
+    "eyebrow": "Um pouco da Lavare",
+    "title": "Um espaço pensado para acolher.",
+    "images": [
+      {
+        "placeholder": "Fachada",
+        "hint": "Aqui vai a foto da fachada da Lavare"
+      },
+      {
+        "placeholder": "Recepção",
+        "hint": "Aqui vai a foto da recepção"
+      },
+      {
+        "placeholder": "Interior",
+        "hint": "Aqui vai a foto do interior da Lavare"
+      },
+      {
+        "placeholder": "Detalhes do ambiente",
+        "hint": "Aqui vai a foto de detalhes do ambiente"
+      }
+    ]
   }
 };

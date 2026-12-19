@@ -1,0 +1,17 @@
+---
+// Botão de foto das galerias: abre o lightbox compartilhado (src/scripts/lightbox.ts) dentro do seu grupo.
+// Sem `class` de forma, serve de moldura para qualquer conteúdo (ex.: a foto em arco da Perfumaria).
+interface Props { group: string; label: string; alt: string; caption?: string; class?: string; chip?: boolean }
+const { group, label, alt, caption, class: cls, chip = true } = Astro.props;
+---
+<button type="button" data-lightbox={group} data-lb-label={label} data-lb-caption={caption} aria-haspopup="dialog" aria-label={`Ampliar imagem: ${caption || alt}`}
+  class:list={['group relative block size-full overflow-hidden text-left', cls]}>
+  <slot />
+  <span aria-hidden="true" class="pointer-events-none absolute inset-0 grid place-items-center bg-black/0 text-white opacity-0 transition duration-300 group-hover:bg-black/30 group-hover:opacity-100 group-focus-visible:bg-black/30 group-focus-visible:opacity-100">
+    <svg viewBox="0 0 24 24" class="size-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6" /><path d="M16 16l4 4M11 8v6M8 11h6" /></svg>
+  </span>
+  {chip && caption && <span aria-hidden="true" class="absolute bottom-3 left-3 max-w-[85%] truncate rounded-full bg-dark/75 px-3 py-1 text-xs font-medium text-dark-ink">{caption}</span>}
+</button>
+<script>
+  import '../scripts/lightbox.ts';
+</script>

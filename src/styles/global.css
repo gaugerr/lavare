@@ -147,6 +147,7 @@
   .lb [data-x] { @apply right-4 top-4; }
   .lb [data-p] { @apply left-3 top-1/2 -translate-y-1/2; }
   .lb [data-n] { @apply right-3 top-1/2 -translate-y-1/2; }
+  .lb--single [data-p], .lb--single [data-n] { display: none; }
 
   /* Barra fixa mobile: só aparece depois que o CTA do hero sai da tela (com JS). */
   .mbar { transition: transform 0.4s var(--ease); }

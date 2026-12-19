@@ -1,9 +1,13 @@
 ---
 // Seção de uma "frente" do negócio (ex.: serviços, perfumaria): introdução (título, texto, botão e foto opcional) e lista com ícones.
 import { site } from '../config/site';
+import { resolveGaleria, type GaleriaItem } from '../lib/galeria';
 import { waLink } from '../lib/utils';
+import { Image } from 'astro:assets';
 import Button from './Button.astro';
+import FotoIndicada from './FotoIndicada.astro';
 import FotoPendente from './FotoPendente.astro';
+import GalleryTile from './GalleryTile.astro';
 import Icon from './Icon.astro';
 import Media from './Media.astro';
 import Section from './Section.astro';
@@ -18,6 +22,19 @@ const right = f?.side === 'right';
 const wide = list.length > 4;
 // `groups` (opcional, só em conteudo.json → extras.frentes) agrupa os serviços por título; sem ele a lista fica corrida.
 const groups = (f as { groups?: { label: string; items: string[] }[] } | undefined)?.groups;
+// `gallery` (opcional, só em conteudo.json → extras.frentes): fotos extras abaixo da lista; sem fotos válidas o bloco inteiro some.
+const galeria = resolveGaleria((f as { gallery?: GaleriaItem[] } | undefined)?.gallery);
+const gn = galeria.length;
+const gfotos = galeria.filter((g) => g.tipo === 'foto').length; // só fotos reais entram no lightbox (e tornam o arco clicável)
+const gcols = gn === 1 ? 'grid-cols-1' : gn === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3';
+// 3+ fotos: a primeira ocupa 2 colunas (e 2 linhas a partir de sm); a última completa a linha para não deixar vazio.
+const gspan = (k: number) => {
+  if (gn < 3) return 'aspect-[4/3]';
+  if (k === 0) return 'col-span-2 aspect-[4/3] sm:row-span-2 sm:aspect-auto';
+  const wideLast = k === gn - 1 && (gn - 1) % 2 === 1; // celular: a última completa a linha, mais baixa para não ficar um bloco enorme
+  const desk = k === gn - 1 && k >= 3 ? `sm:col-span-${3 - ((gn - 4) % 3)}` : 'sm:col-span-1';
+  return `${wideLast ? 'col-span-2 aspect-[8/3] sm:aspect-[4/3]' : 'aspect-[4/3]'} ${desk}`.trim();
+};
 const Title = 'h4'; // com grupos, o título do grupo é o h3 e o do serviço desce para h4
 const blocks = groups
   ? [...groups.map((g) => ({ label: g.label, items: g.items.map((t) => list.find((s) => s.title === t)).filter((s) => !!s) as typeof list })),
@@ -35,44 +52,63 @@ const blocks = groups
         {f.cta && <Button href={waLink(site.business.whatsapp, f.cta.message)} variant={dark ? 'light' : 'primary'} arrow class="mt-6">{f.cta.label}</Button>}
         {f.photo && (
           <div class="mt-10 sm:max-w-sm lg:max-w-none">
-            {pic ? <Media image={pic} ratio="4/5" sizes="(min-width:1024px) 35vw, (min-width:640px) 384px, 100vw" zoom /> : site.photoSlots && <FotoPendente label={f.slot} />}
+            {pic && gfotos > 0
+              ? <GalleryTile group="perfumaria" label="Fotos da Perfumaria" alt={pic.alt} chip={false} class="shape"><Media image={pic} ratio="4/5" sizes="(min-width:1024px) 35vw, (min-width:640px) 384px, 100vw" zoom /></GalleryTile>
+              : pic ? <Media image={pic} ratio="4/5" sizes="(min-width:1024px) 35vw, (min-width:640px) 384px, 100vw" zoom /> : site.photoSlots && <FotoPendente label={f.slot} />}
           </div>
         )}
       </div>
-      {blocks.length > 0 ? (
-        <div class="lg:col-span-8">
-          {blocks.map((b, bi) => (
-            <div class:list={[bi > 0 && 'mt-6']}>
-              {b.label && <h3 class="hs-eyebrow !mb-3">{b.label}</h3>}
-              <ul class="grid content-start gap-x-10 sm:grid-cols-2">
-                {b.items.map((s, i) => (
-                  <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
-                    <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
-                    <div>
-                      <Title class="h3c">{s.title}</Title>
-                      {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
-                      {s.price && <p class="mt-1 text-sm font-semibold">{s.price}</p>}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <ul class:list={['grid content-start gap-x-10', f.photo ? 'lg:col-span-7 lg:self-start' : 'lg:col-span-8', wide && 'sm:grid-cols-2']}>
-          {list.map((s, i) => (
-            <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
-              <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
-              <div>
-                <h3 class="h3c">{s.title}</h3>
-                {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
-                {s.price && <p class="mt-1 text-sm font-semibold">{s.price}</p>}
+      <div class:list={[f.photo ? 'lg:col-span-7 lg:self-start' : 'lg:col-span-8']}>
+        {blocks.length > 0 ? (
+          <div>
+            {blocks.map((b, bi) => (
+              <div class:list={[bi > 0 && 'mt-6']}>
+                {b.label && <h3 class="hs-eyebrow !mb-3">{b.label}</h3>}
+                <ul class="grid content-start gap-x-10 sm:grid-cols-2">
+                  {b.items.map((s, i) => (
+                    <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
+                      <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
+                      <div>
+                        <Title class="h3c">{s.title}</Title>
+                        {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
+                        {s.price && <p class="mt-1 text-sm font-semibold">{s.price}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </li>
-          ))}
-        </ul>
-      )}
+            ))}
+          </div>
+        ) : (
+          <ul class:list={['grid content-start gap-x-10', wide && 'sm:grid-cols-2']}>
+            {list.map((s, i) => (
+              <li class:list={['flex gap-4 border-t py-5', dark ? 'border-current/25' : 'border-line']} data-reveal="up" style={`--i:${i % 4}`}>
+                <span class:list={['grid size-12 shrink-0 place-items-center rounded-full border', dark ? 'border-current/35' : 'border-brand/35 text-brand']}><Icon name={s.icon} class="size-6" /></span>
+                <div>
+                  <h3 class="h3c">{s.title}</h3>
+                  {s.description && <p class:list={['mt-1', soft]}>{s.description}</p>}
+                  {s.price && <p class="mt-1 text-sm font-semibold">{s.price}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+        {gn > 0 && (
+          <ul data-perf-gallery class:list={['mt-10 grid gap-2 sm:gap-3', gcols]} data-reveal="up">
+            {galeria.map((g, k) => (
+              <li class={gspan(k)}>
+                {g.tipo === 'foto' ? (
+                  <GalleryTile group="perfumaria" label="Fotos da Perfumaria" alt={g.alt} caption={g.caption} class="rounded-3xl border border-current/20">
+                    <Image src={g.src} alt={g.alt} widths={[480, 768, 1080, 1440, 1800]} sizes={k === 0 ? '(min-width:1024px) 420px, (min-width:640px) 460px, 100vw' : '(min-width:1024px) 210px, (min-width:640px) 230px, 50vw'} format="webp" quality={72} loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" style={`object-position:${g.focal ?? 'center'}`} />
+                  </GalleryTile>
+                ) : (
+                  <FotoIndicada titulo={g.titulo} dica={g.dica} compact={k > 0} />
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   </Section>
 )}
