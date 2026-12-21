@@ -1,6 +1,6 @@
 # Verificação — lavanderia-e-perfumaria-lavare
 
-Gerada em 2026-12-19T21:47:21.309Z
+Gerada em 2026-12-21T19:14:55.261Z
 
 **Sem falhas** · 1 pendência(s) de conteúdo · 0 aviso(s)
 
@@ -17,5 +17,5 @@ _nenhum_
 - build
 - check
 - SEO (title, description, Open Graph, JSON-LD, sitemap/robots)
-- teclado (46 elementos focáveis)
+- teclado (44 elementos focáveis)
 - Playwright 375px e 1280px (rotas, overflow, imagens, links WhatsApp/telefone, âncoras, menu, barra mobile, galeria, contraste, teclado, reduced-motion, console/rede)

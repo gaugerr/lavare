@@ -13,9 +13,7 @@ const pill = site.layout.header === 'minimal';
 const { hero: h } = site;
 const pics = [h.image, ...(h.images ?? [])].filter(Boolean) as MediaImage[];
 // Textos exclusivos do editorial-split (conteudo.json → extras.hero); a 2ª frase do subtítulo some no celular.
-const hx = h as typeof h & { secondaryLabel?: string };
 const [, sub1, sub2] = (h.subheadline ?? '').match(/^(.+?[.!?])(?:\s+(.*))?$/s) ?? [, h.subheadline, ''];
-const svc = `#${site.frentes[0]?.id ?? 'servicos'}`;
 const vid = h.video ?? null; const vidPortrait = !!vid && vid.height > vid.width;
 ---
 {v === 'editorial-split' && (
@@ -26,7 +24,6 @@ const vid = h.video ?? null; const vidPortrait = !!vid && vid.height > vid.width
       <p class="hs-sub" data-intro style="--i:2">{sub1}{sub2 && <span class="hidden sm:inline"> {sub2}</span>}</p>
       <div class="hs-cta" data-intro data-cta style="--i:3">
         <Button href={waLink(site.business.whatsapp, site.whatsappMessage)} variant="primary" arrow>{h.ctaLabel}</Button>
-        <a href={svc} class="hs-link">{hx.secondaryLabel ?? 'Ver serviços'}</a>
       </div>
     </div>
     {/* Moldura da mídia: hoje foto; com `hero.video` o VideoBackground (mudo, loop, poster = esta foto, sob demanda) ocupa o mesmo lugar. */}

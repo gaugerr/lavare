@@ -7,9 +7,9 @@ const b = site.business;
 const wa = waLink(b.whatsapp, site.whatsappMessage);
 ---
 {site.mobileBar && (
-  <div data-mbar class="mbar fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-line bg-surface/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">
-    <Button href={wa} variant="wa" class="flex-1">WhatsApp</Button>
-    {b.phone && <Button href={telLink(b.phone)} variant="ghost" class="flex-1">Ligar</Button>}
+  <div data-mbar class="mbar fixed inset-x-0 bottom-0 z-50 flex gap-2 border-t border-line p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden">
+    <Button href={wa} variant="primary" class="flex-1">WhatsApp</Button>
+    {b.phone && <Button href={telLink(b.phone)} variant="primary" class="flex-1 !bg-azul-claro !text-ink">Ligar</Button>}
   </div>
 )}
 <script>

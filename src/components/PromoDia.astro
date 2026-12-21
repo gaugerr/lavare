@@ -1,0 +1,52 @@
+---
+import { site } from '../config/site';
+import { PROMO_CSV } from '../lib/promo';
+import { digits } from '../lib/utils';
+
+const num = digits(site.business.whatsapp);
+---
+<!-- Seção aparece com a promoção de hoje. A foto é opcional: só entra se a planilha trouxer um link válido. -->
+<section data-promo-dia data-src={PROMO_CSV} data-num={num} hidden class="promo-dia" aria-labelledby="promo-dia-titulo">
+  <div class="wrap promo-dia-in py-16 lg:py-24">
+    <h2 id="promo-dia-titulo" data-p="titulo" class="promo-dia-titulo"></h2>
+    <p data-p="texto" class="promo-dia-texto"></p>
+    <figure class="promo-dia-foto" data-foto-box hidden></figure>
+    <a data-p="link" class="btn btn-primary mt-6">Chamar no WhatsApp</a>
+  </div>
+</section>
+
+<style>
+  .promo-dia { background: var(--c-azul-claro); color: var(--c-ink); }
+  .promo-dia-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .promo-dia-titulo { font-family: var(--f-display); font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 600; line-height: 1.1; }
+  .promo-dia-texto { margin-top: 0.75rem; max-width: 36rem; font-size: 1.0625rem; line-height: 1.5; }
+  /* Sem proporção fixa: a foto mantém o formato original (4:5, 3:4 ou 1:1), sem corte. */
+  .promo-dia-foto { margin-top: 2rem; width: 100%; max-width: 26rem; }
+  .promo-dia-foto img { display: block; width: 100%; height: auto; border-radius: 1.5rem; }
+</style>
+
+<script>
+  import { promoDeHoje } from '../lib/promo';
+
+  const sec = document.querySelector<HTMLElement>('[data-promo-dia]');
+  if (sec) {
+    promoDeHoje(sec.dataset.src!).then((p) => {
+      if (!p) return;
+      sec.querySelector<HTMLElement>('[data-p="titulo"]')!.textContent = p.titulo;
+      sec.querySelector<HTMLElement>('[data-p="texto"]')!.textContent = p.texto;
+      sec.querySelector<HTMLAnchorElement>('[data-p="link"]')!.href = `https://wa.me/${sec.dataset.num}?text=${encodeURIComponent(p.msg)}`;
+      const box = sec.querySelector<HTMLElement>('[data-foto-box]')!;
+      if (p.foto) {
+        // A <img> só é criada com a foto informada; se falhar ao carregar, a moldura some e o resto fica.
+        const img = document.createElement('img');
+        img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+        img.alt = p.titulo;
+        img.onerror = () => { box.hidden = true; };
+        img.src = p.foto;
+        box.appendChild(img);
+        box.hidden = false;
+      }
+      sec.hidden = false;
+    }).catch(() => {});
+  }
+</script>

@@ -13,7 +13,7 @@ const nav: Partial<Record<SectionName, { label: string; id: string; count: numbe
   benefits: { label: 'Diferenciais', id: 'diferenciais', count: site.benefits.length },
   testimonials: { label: 'Depoimentos', id: 'depoimentos', count: site.testimonials.length },
   faq: { label: 'Dúvidas', id: 'duvidas', count: site.faq.length },
-  contact: { label: 'Contato', id: 'contato', count: 1 },
+  audience: { label: 'Quem atendemos', id: 'atendemos', count: site.audience.items.length },
 };
 
 /** Links do menu, na ordem de `site.sections`, só de seções com conteúdo. */
@@ -22,5 +22,3 @@ export const navLinks = site.sections
   .filter((m): m is NonNullable<typeof m> => !!m && m.count > 0)
   .map((m) => [m.label, `/#${m.id}`] as [string, string]);
 
-// Sem seção `contact`, o rodapé leva o id `contato` e o link do menu aponta para ele.
-if (!site.sections.includes('contact')) navLinks.push(['Contato', '/#contato']);
