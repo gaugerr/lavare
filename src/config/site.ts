@@ -136,7 +136,7 @@ export const site: SiteConfig = {
     "progress": true
   },
   "indexable": false,
-  "url": "https://lavare.pages.dev",
+  "url": "https://gaugerr.github.io/lavare",
   "lang": "pt-BR",
   "business": {
     "name": "Lavanderia Lavare",

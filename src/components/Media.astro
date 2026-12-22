@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/base';
 import { Image } from 'astro:assets';
 import type { MediaImage } from '../config/site';
 import { todo } from '../lib/utils';
@@ -17,6 +18,6 @@ const attrs = {
 ---
 <div class:list={['shape overflow-hidden', zoom && 'zoom', cls]} style={ratio === 'auto' ? undefined : `aspect-ratio:${ratio}`} data-parallax={parallax || undefined}>
   {typeof image.src === 'string'
-    ? <img src={image.src} width={image.width} height={image.height} {...attrs} />
+    ? <img src={u(image.src)} width={image.width} height={image.height} {...attrs} />
     : <Image src={image.src} widths={[480, 768, 1080, 1440, 1800]} format="webp" quality={72} {...attrs} />}
 </div>

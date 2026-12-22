@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/base';
 import { site } from '../config/site';
 import { navLinks } from '../lib/sections';
 import { telLink, todo, waLink } from '../lib/utils';
@@ -51,7 +52,7 @@ const head = 'text-sm font-semibold text-azul-claro';
   </div>
   <div class="wrap mt-8"><div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-azul-claro/25 pt-4 text-sm">
     <span class="opacity-90">© {new Date().getFullYear()} {todo(b.name, 'business.name')}</span>
-    {site.privacyUrl && <a href={site.privacyUrl} class="inline-flex min-h-11 items-center underline-offset-4 opacity-90 hover:underline lg:min-h-8">Privacidade de dados</a>}
+    {site.privacyUrl && <a href={u(site.privacyUrl)} class="inline-flex min-h-11 items-center underline-offset-4 opacity-90 hover:underline lg:min-h-8">Privacidade de dados</a>}
     {c.enabled && (
       <a href={creditHref} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 opacity-90 transition-opacity hover:opacity-100 focus-visible:opacity-100 lg:min-h-8">
         {c.label} <span class="font-semibold underline decoration-current/40 underline-offset-4">{c.name}</span>

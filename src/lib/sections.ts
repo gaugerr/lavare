@@ -1,3 +1,4 @@
+import { u } from './base';
 import { site, type SectionName } from '../config/site';
 
 const nav: Partial<Record<SectionName, { label: string; id: string; count: number }>> = {
@@ -20,5 +21,5 @@ const nav: Partial<Record<SectionName, { label: string; id: string; count: numbe
 export const navLinks = site.sections
   .map((n) => nav[n])
   .filter((m): m is NonNullable<typeof m> => !!m && m.count > 0)
-  .map((m) => [m.label, `/#${m.id}`] as [string, string]);
+  .map((m) => [m.label, u(`/#${m.id}`)] as [string, string]);
 

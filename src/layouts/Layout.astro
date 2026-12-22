@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/base';
 import '../styles/global.css';
 import JsonLd from '../components/JsonLd.astro';
 import { site } from '../config/site';
@@ -10,7 +11,7 @@ const { colors: c, fonts: f, radius } = theme;
 const vars = `--c-brand:${c.brand};--c-brand-ink:${c.brandInk};--c-ink:${c.ink};--c-muted:${c.muted};--c-surface:${c.surface};--c-alt:${c.alt};--c-line:${c.line};--c-dark:${c.dark};--c-dark-ink:${c.darkInk};--f-display:${f.display};--f-body:${f.body};--r:${radius}${f.script ? `;--f-script:${f.script}` : ''}${f.heavy ? `;--f-heavy:${f.heavy}` : ''}${theme.gradient ? `;--g1:${theme.gradient[0]};--g2:${theme.gradient[1]}` : ''}`;
 const faces = f.files
   .map((x) =>
-    `@font-face{font-family:'${x.family}';src:url(${x.file}) format('woff2');font-weight:${x.weight};font-display:swap}` +
+    `@font-face{font-family:'${x.family}';src:url(${u(x.file)}) format('woff2');font-weight:${x.weight};font-display:swap}` +
     (x.fallback ? `@font-face{font-family:'${x.family} Fallback';src:${x.fallback.local.map((n) => `local('${n}')`).join(',')};size-adjust:${x.fallback.sizeAdjust};font-weight:${x.fallback.weight ?? x.weight}}` : ''))
   .join('');
 
@@ -31,9 +32,9 @@ const hidden = noindex || !site.indexable;
     <meta name="theme-color" content={(site.hero as { tone?: string }).tone === 'white' ? '#ffffff' : c.surface} />
     {hidden && <meta name="robots" content="noindex, nofollow" />}
     {pageUrl && withCanonical && <link rel="canonical" href={pageUrl} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     {faces && <style is:inline set:html={faces} />}
-    {f.files.filter((x) => x.preload).map((x) => <link rel="preload" as="font" type="font/woff2" href={x.file} crossorigin />)}
+    {f.files.filter((x) => x.preload).map((x) => <link rel="preload" as="font" type="font/woff2" href={u(x.file)} crossorigin />)}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={todo(site.business.name, 'business.name')} />
     <meta property="og:locale" content="pt_BR" />

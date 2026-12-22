@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/base';
 import { site } from '../config/site';
 import { navLinks } from '../lib/sections';
 import { todo, waLink } from '../lib/utils';
@@ -6,14 +7,14 @@ import Button from './Button.astro';
 
 const wa = waLink(site.business.whatsapp, site.whatsappMessage);
 const minimal = site.layout.header === 'minimal';
-const logoSrc = site.logo ? (typeof site.logo.src === 'string' ? site.logo.src : site.logo.src.src) : '';
+const logoSrc = site.logo ? (typeof site.logo.src === 'string' ? u(site.logo.src) : site.logo.src.src) : '';
 interface Props { tone?: 'light' | 'dark' }
 const { tone = 'light' } = Astro.props;
 ---
 {minimal && (
   <header class:list={['hd', tone === 'light' && 'hd--solid']} data-hd>
     <div class="wrap hd-in">
-      <a href="/" aria-label={`${site.business.name} · início`} class="hd-logo">
+      <a href={u('/')} aria-label={`${site.business.name} · início`} class="hd-logo">
         {site.logo ? <img src={logoSrc} alt="" width="56" height="56" class="size-full rounded-full object-contain" /> : null}
       </a>
       <span class="hd-name">{todo(site.business.name, 'business.name')}</span>
@@ -28,7 +29,7 @@ const { tone = 'light' } = Astro.props;
   <div class="wrap relative flex h-16 items-center justify-between gap-4">
     <a href="/" class="inline-flex min-h-11 items-center font-display text-xl font-bold leading-none">
       {site.logo
-        ? <img src={typeof site.logo.src === 'string' ? site.logo.src : site.logo.src.src} width={typeof site.logo.src === 'string' ? site.logo.width : site.logo.src.width} height={typeof site.logo.src === 'string' ? site.logo.height : site.logo.src.height} alt={todo(site.logo.alt, 'alt do logotipo')} class="h-9 w-auto" />
+        ? <img src={typeof site.logo.src === 'string' ? u(site.logo.src) : site.logo.src.src} width={typeof site.logo.src === 'string' ? site.logo.width : site.logo.src.width} height={typeof site.logo.src === 'string' ? site.logo.height : site.logo.src.height} alt={todo(site.logo.alt, 'alt do logotipo')} class="h-9 w-auto" />
         : todo(site.business.name, 'business.name')}
     </a>
     <nav aria-label="Principal" class="hidden items-center gap-6 lg:flex">
